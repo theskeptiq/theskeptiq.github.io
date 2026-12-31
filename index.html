@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>skeptiq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -13,14 +16,14 @@
 
     :root {
       --gold-bright: #f7c95c;
+      --gold-soft: #fae19e;
       --gold-mid: #c88922;
-      --gold-deep: #5a3408;
-      --amber-dark: #201204;
-      --glass-bg: rgba(255, 248, 232, 0.14);
-      --glass-border: rgba(255, 236, 185, 0.42);
-      --glass-highlight: rgba(255, 250, 235, 0.65);
-      --text-main: #fff9eb;
-      --text-muted: rgba(255, 241, 210, 0.82);
+      --amber-dark: #1d1003;
+      --glass-border: rgba(255, 232, 175, 0.36);
+      --glass-highlight: rgba(255, 250, 232, 0.58);
+      --text-main: #fffaf0;
+      --text-muted: rgba(255, 241, 212, 0.84);
+      --text-dim: rgba(255, 229, 176, 0.62);
     }
 
     body {
@@ -28,48 +31,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 28px 20px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: var(--text-main);
-      overflow-x: hidden;
       background-color: var(--amber-dark);
+      overflow-x: hidden;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Warm brushed golden radial background + halftone dots */
     .bg-layer {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 214, 112, 0.42) 0%, rgba(186, 120, 24, 0.34) 36%, rgba(46, 25, 5, 0.94) 85%),
+        radial-gradient(circle at 50% 42%, rgba(255, 212, 108, 0.42) 0%, rgba(182, 114, 20, 0.34) 36%, rgba(40, 21, 4, 0.96) 85%),
         repeating-conic-gradient(
-          from 0deg at 50% 45%,
-          rgba(255, 215, 115, 0.08) 0deg 6deg,
-          transparent 6deg 18deg
+          from 0deg at 50% 42%,
+          rgba(255, 215, 115, 0.085) 0deg 5deg,
+          transparent 5deg 16deg
         ),
-        radial-gradient(circle at 50% 45%, #8b5612 0%, #3d2105 70%, #1a0d02 100%);
+        radial-gradient(circle at 50% 42%, #8e5711 0%, #3a1e04 72%, #160a01 100%);
     }
 
     .bg-dots {
       position: fixed;
       inset: 0;
-      z-index: -1;
-      background-image: radial-gradient(rgba(255, 224, 140, 0.16) 2px, transparent 2.4px);
-      background-size: 22px 22px;
-      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.12) 100%);
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.12) 100%);
+      z-index: -2;
+      background-image: radial-gradient(rgba(255, 224, 140, 0.16) 1.8px, transparent 2.2px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.08) 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.08) 100%);
       pointer-events: none;
     }
 
-    /* Subtle ambient glow */
     .bg-glow {
       position: fixed;
-      width: 520px;
-      height: 520px;
+      width: 560px;
+      height: 560px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 200, 80, 0.22), transparent 68%);
-      filter: blur(40px);
+      background: radial-gradient(circle, rgba(255, 200, 78, 0.24), transparent 68%);
+      filter: blur(44px);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -79,33 +82,33 @@
     }
 
     @keyframes pulseGlow {
-      from { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
-      to { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+      from { transform: translate(-50%, -50%) scale(0.94); opacity: 0.65; }
+      to { transform: translate(-50%, -50%) scale(1.09); opacity: 1; }
     }
 
-    /* Frosted Glass Morphism Card */
+    /* Glass Morphism Card */
     .card-wrap {
       perspective: 1100px;
       width: 100%;
-      max-width: 470px;
+      max-width: 500px;
     }
 
     .card {
       position: relative;
       width: 100%;
-      padding: 38px 32px 30px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(255, 246, 224, 0.18), rgba(40, 22, 6, 0.34));
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      padding: 40px 36px 32px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(255, 246, 224, 0.17) 0%, rgba(36, 19, 4, 0.42) 100%);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.45),
+        0 30px 70px rgba(0, 0, 0, 0.5),
         inset 0 1px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255, 220, 140, 0.12);
-      transition: transform 0.2s ease-out, box-shadow 0.25s ease;
+        inset 0 -1px 0 rgba(255, 220, 140, 0.1);
+      transition: transform 0.2s ease-out;
       transform-style: preserve-3d;
-      animation: fadeUp 0.7s ease-out both;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       overflow: hidden;
     }
 
@@ -114,92 +117,133 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, transparent 35%, transparent 72%, rgba(255, 210, 110, 0.12) 100%);
+      background: linear-gradient(130deg, rgba(255, 255, 255, 0.22) 0%, transparent 32%, transparent 72%, rgba(255, 208, 104, 0.1) 100%);
       pointer-events: none;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
     h1 {
-      font-size: 2.25rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.55rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #fffdf6 0%, #f7d98e 100%);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(180deg, #fffdf7 0%, #f7d682 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 18px rgba(247, 201, 92, 0.18);
     }
 
-    .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--gold-bright);
-      padding: 5px 10px;
+      color: var(--gold-soft);
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(247, 201, 92, 0.12);
-      border: 1px solid rgba(247, 201, 92, 0.3);
+      border: 1px solid rgba(247, 201, 92, 0.32);
     }
 
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    /* Bio */
     .bio {
-      font-size: 0.98rem;
-      line-height: 1.68;
+      font-size: 0.99rem;
+      line-height: 1.72;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    /* Subtle interest tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--gold-soft);
+      background: rgba(255, 240, 200, 0.08);
+      border: 1px solid rgba(255, 224, 150, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
     /* Compact Glass Music Player */
     .player {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(24, 14, 4, 0.32);
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: rgba(20, 11, 2, 0.36);
       border: 1px solid rgba(255, 224, 150, 0.22);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .player-top {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .play-btn {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       border-radius: 50%;
-      border: 1px solid rgba(255, 226, 154, 0.45);
-      background: rgba(247, 201, 92, 0.2);
+      border: 1px solid rgba(255, 226, 154, 0.5);
+      background: linear-gradient(145deg, rgba(247, 201, 92, 0.32), rgba(200, 137, 34, 0.2));
       color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s, transform 0.15s;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .play-btn:hover {
-      background: rgba(247, 201, 92, 0.34);
-      transform: scale(1.05);
+      transform: scale(1.06);
+      background: linear-gradient(145deg, rgba(247, 201, 92, 0.45), rgba(200, 137, 34, 0.3));
+      box-shadow: 0 0 18px rgba(247, 201, 92, 0.25);
     }
 
     .play-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
     }
 
@@ -209,7 +253,8 @@
     }
 
     .track-title {
-      font-size: 0.85rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text-main);
       white-space: nowrap;
@@ -218,39 +263,44 @@
     }
 
     .track-sub {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
-      color: rgba(255, 228, 170, 0.68);
+      color: var(--text-dim);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .eq {
       display: flex;
       align-items: flex-end;
       gap: 3px;
-      height: 16px;
+      height: 18px;
+      padding-right: 2px;
     }
 
     .eq span {
       width: 3px;
       height: 5px;
-      border-radius: 2px;
+      border-radius: 99px;
       background: var(--gold-bright);
-      opacity: 0.45;
+      opacity: 0.4;
       transition: height 0.2s ease, opacity 0.2s ease;
     }
 
     .eq.playing span {
       opacity: 1;
-      animation: bounce 0.9s ease-in-out infinite alternate;
+      animation: bounce 0.85s ease-in-out infinite alternate;
     }
 
-    .eq.playing span:nth-child(2) { animation-delay: 0.2s; }
-    .eq.playing span:nth-child(3) { animation-delay: 0.4s; }
+    .eq.playing span:nth-child(2) { animation-delay: 0.18s; }
+    .eq.playing span:nth-child(3) { animation-delay: 0.36s; }
+    .eq.playing span:nth-child(4) { animation-delay: 0.12s; }
 
     @keyframes bounce {
       from { height: 4px; }
-      to { height: 16px; }
+      to { height: 18px; }
     }
 
     .controls-row {
@@ -258,6 +308,15 @@
       align-items: center;
       gap: 10px;
     }
+
+    .time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      min-width: 32px;
+    }
+
+    .time.right { text-align: right; }
 
     input[type="range"] {
       -webkit-appearance: none;
@@ -276,78 +335,118 @@
       height: 11px;
       border-radius: 50%;
       background: var(--gold-bright);
-      border: 1px solid rgba(40, 22, 6, 0.7);
+      border: 1.5px solid rgba(36, 19, 4, 0.85);
+      box-shadow: 0 0 6px rgba(247, 201, 92, 0.45);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 1.5px solid rgba(36, 19, 4, 0.85);
     }
 
     .progress { flex: 1; }
-    .volume { width: 68px; }
+    .volume { width: 58px; }
 
     .vol-icon {
-      font-size: 0.78rem;
-      color: rgba(255, 230, 175, 0.7);
+      display: inline-flex;
+      color: var(--text-dim);
       user-select: none;
+    }
+
+    .vol-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
 
     /* Clean Monospace [CONTACT] Section */
     .contact {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      padding-top: 18px;
+      font-family: "JetBrains Mono", monospace;
+      padding-top: 20px;
       border-top: 1px solid rgba(255, 228, 165, 0.2);
     }
 
     .contact-title {
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       color: var(--gold-bright);
       margin-bottom: 12px;
     }
 
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .contact-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       text-align: left;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: var(--text-main);
       background: rgba(255, 240, 200, 0.06);
-      border: 1px solid rgba(255, 228, 165, 0.16);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid rgba(255, 228, 165, 0.18);
+      border-radius: 12px;
+      padding: 11px 12px;
       cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
     .contact-item:hover {
-      background: rgba(255, 240, 200, 0.13);
-      border-color: rgba(247, 201, 92, 0.45);
+      background: rgba(255, 240, 200, 0.14);
+      border-color: rgba(247, 201, 92, 0.48);
+      transform: translateY(-1px);
     }
 
     .contact-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
 
     .contact-left svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       fill: var(--gold-bright);
     }
 
+    .handle-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .platform {
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      line-height: 1.2;
+    }
+
+    .handle {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .copy-state {
-      font-size: 0.72rem;
-      color: rgba(255, 228, 170, 0.65);
+      font-size: 0.66rem;
+      color: var(--text-dim);
       flex-shrink: 0;
     }
 
@@ -355,10 +454,11 @@
       color: var(--gold-bright);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .card { padding: 30px 22px 24px; border-radius: 22px; }
-      h1 { font-size: 1.9rem; }
-      .volume { width: 52px; }
+      h1 { font-size: 2.1rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .volume { width: 46px; }
     }
   </style>
 </head>
@@ -369,43 +469,59 @@
 
   <div class="card-wrap">
     <main class="card" id="card">
-      <div class="header">
+      <header class="header">
         <h1>skeptiq</h1>
-        <span class="badge">online</span>
-      </div>
+        <span class="status"><span class="status-dot"></span>online</span>
+      </header>
 
       <p class="bio">
         Just someone wasting time on Discord. Big fan of the TVA and Invincible. Usually just lurking, chatting, or hanging around servers whenever I’m online, instead of doing anything productive.
       </p>
 
+      <div class="tags" aria-label="Interests">
+        <span class="tag">Discord</span>
+        <span class="tag">TVA</span>
+        <span class="tag">Invincible</span>
+      </div>
+
       <section class="player" aria-label="Music player">
         <div class="player-top">
-          <button class="play-btn" id="playBtn" aria-label="Play or pause music">
+          <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause music">
             <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
           <div class="track-meta">
-            <div class="track-title" id="trackTitle">music.mp3</div>
-            <div class="track-sub" id="trackSub">Tap play to listen</div>
+            <div class="track-title">TVA</div>
+            <div class="track-sub" id="trackSub">Natalie Holt · Loki OST</div>
           </div>
-          <div class="eq" id="eq">
-            <span></span><span></span><span></span>
+          <div class="eq" id="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
           </div>
         </div>
         <div class="controls-row">
+          <span class="time" id="curTime">0:00</span>
           <input type="range" class="progress" id="progress" min="0" max="100" value="0" aria-label="Track progress" />
-          <span class="vol-icon" aria-hidden="true">♪</span>
-          <input type="range" class="volume" id="volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+          <span class="time right" id="durTime">0:00</span>
+          <span class="vol-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3Zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02Z"/></svg>
+          </span>
+          <input type="range" class="volume" id="volume" min="0" max="1" step="0.01" value="0.65" aria-label="Volume" />
         </div>
-        <audio id="audio" src="music.mp3" loop preload="metadata"></audio>
+        <audio id="audio" loop preload="metadata">
+          <source src="tva.m4a" type="audio/mp4" />
+          <source src="YTSave.to_YouTube_Media_183tEhupiSQ_Natalie-Holt-TVA-From-Loki_008_256k(1).m4a" type="audio/mp4" />
+        </audio>
       </section>
 
-      <section class="contact" aria-label="Contact links">
-        <div class="contact-title">[CONTACT]</div>
-        <div class="contact-list">
+      <section class="contact" aria-label="Social links">
+        <div class="contact-title">FIND ME</div>
+        <div class="contact-grid">
           <button class="contact-item" type="button" data-copy="skeptiq.hq">
             <span class="contact-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-              <span>Insta: skeptiq.hq</span>
+              <span class="handle-stack">
+                <span class="platform">Insta</span>
+                <span class="handle">skeptiq.hq</span>
+              </span>
             </span>
             <span class="copy-state">copy</span>
           </button>
@@ -413,7 +529,10 @@
           <button class="contact-item" type="button" data-copy="theskeptiq">
             <span class="contact-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
-              <span>Discord: theskeptiq</span>
+              <span class="handle-stack">
+                <span class="platform">Discord</span>
+                <span class="handle">theskeptiq</span>
+              </span>
             </span>
             <span class="copy-state">copy</span>
           </button>
@@ -431,17 +550,30 @@
     const volume = document.getElementById("volume");
     const eq = document.getElementById("eq");
     const trackSub = document.getElementById("trackSub");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
 
+    const defaultSub = "Natalie Holt · Loki OST";
     audio.volume = Number(volume.value);
+
+    const fmt = (sec) => {
+      if (!Number.isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    };
 
     const setPlayingUI = (playing) => {
       eq.classList.toggle("playing", playing);
       playIcon.innerHTML = playing
         ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
         : '<path d="M8 5v14l11-7z"/>';
-      if (playing) trackSub.textContent = "Now playing";
-      else if (trackSub.textContent === "Now playing") trackSub.textContent = "Paused";
+      trackSub.textContent = playing ? "Now playing · Loki OST" : defaultSub;
     };
+
+    audio.addEventListener("loadedmetadata", () => {
+      durTime.textContent = fmt(audio.duration);
+    });
 
     playBtn.addEventListener("click", async () => {
       if (audio.paused) {
@@ -449,8 +581,8 @@
           await audio.play();
           setPlayingUI(true);
         } catch {
-          trackSub.textContent = "Add music.mp3 to repo";
           setPlayingUI(false);
+          trackSub.textContent = "Upload tva.m4a to your repo";
         }
       } else {
         audio.pause();
@@ -461,21 +593,19 @@
     audio.addEventListener("timeupdate", () => {
       if (audio.duration) {
         progress.value = (audio.currentTime / audio.duration) * 100;
+        curTime.textContent = fmt(audio.currentTime);
       }
     });
 
     progress.addEventListener("input", () => {
       if (audio.duration) {
         audio.currentTime = (progress.value / 100) * audio.duration;
+        curTime.textContent = fmt(audio.currentTime);
       }
     });
 
     volume.addEventListener("input", () => {
       audio.volume = Number(volume.value);
-    });
-
-    audio.addEventListener("error", () => {
-      trackSub.textContent = "Upload music.mp3 to play";
     });
 
     // Subtle glass tilt on desktop hover
@@ -484,13 +614,12 @@
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+      card.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
     });
 
     card.addEventListener("mouseleave", () => {
       card.style.transform = "rotateY(0deg) rotateX(0deg)";
     });
-
     // Click-to-copy contact IDs
     document.querySelectorAll(".contact-item").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -505,7 +634,7 @@
             label.textContent = "copy";
           }, 1500);
         } catch {
-          label.textContent = value;
+          label.textContent = "copied";
         }
       });
     });
