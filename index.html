@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>skeptiq</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold-bright: #f7c95c;
+      --gold-mid: #c88922;
+      --gold-deep: #5a3408;
+      --amber-dark: #201204;
+      --glass-bg: rgba(255, 248, 232, 0.14);
+      --glass-border: rgba(255, 236, 185, 0.42);
+      --glass-highlight: rgba(255, 250, 235, 0.65);
+      --text-main: #fff9eb;
+      --text-muted: rgba(255, 241, 210, 0.82);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-color: var(--amber-dark);
+      position: relative;
+    }
+
+    /* Warm brushed golden radial background + halftone dots */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 214, 112, 0.42) 0%, rgba(186, 120, 24, 0.34) 36%, rgba(46, 25, 5, 0.94) 85%),
+        repeating-conic-gradient(
+          from 0deg at 50% 45%,
+          rgba(255, 215, 115, 0.08) 0deg 6deg,
+          transparent 6deg 18deg
+        ),
+        radial-gradient(circle at 50% 45%, #8b5612 0%, #3d2105 70%, #1a0d02 100%);
+    }
+
+    .bg-dots {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 224, 140, 0.16) 2px, transparent 2.4px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.12) 100%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.12) 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle ambient glow */
+    .bg-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 80, 0.22), transparent 68%);
+      filter: blur(40px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      animation: pulseGlow 7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+      to { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+    }
+
+    /* Frosted Glass Morphism Card */
+    .card-wrap {
+      perspective: 1100px;
+      width: 100%;
+      max-width: 470px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      padding: 38px 32px 30px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 246, 224, 0.18), rgba(40, 22, 6, 0.34));
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255, 220, 140, 0.12);
+      transition: transform 0.2s ease-out, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      animation: fadeUp 0.7s ease-out both;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, transparent 35%, transparent 72%, rgba(255, 210, 110, 0.12) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #fffdf6 0%, #f7d98e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 18px rgba(247, 201, 92, 0.18);
+    }
+
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(247, 201, 92, 0.12);
+      border: 1px solid rgba(247, 201, 92, 0.3);
+    }
+
+    .bio {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Compact Glass Music Player */
+    .player {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(24, 14, 4, 0.32);
+      border: 1px solid rgba(255, 224, 150, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 226, 154, 0.45);
+      background: rgba(247, 201, 92, 0.2);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .play-btn:hover {
+      background: rgba(247, 201, 92, 0.34);
+      transform: scale(1.05);
+    }
+
+    .play-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: rgba(255, 228, 170, 0.68);
+      margin-top: 2px;
+    }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .eq span {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--gold-bright);
+      opacity: 0.45;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .eq.playing span {
+      opacity: 1;
+      animation: bounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .eq.playing span:nth-child(2) { animation-delay: 0.2s; }
+    .eq.playing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      from { height: 4px; }
+      to { height: 16px; }
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 232, 175, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 1px solid rgba(40, 22, 6, 0.7);
+    }
+
+    .progress { flex: 1; }
+    .volume { width: 68px; }
+
+    .vol-icon {
+      font-size: 0.78rem;
+      color: rgba(255, 230, 175, 0.7);
+      user-select: none;
+    }
+
+    /* Clean Monospace [CONTACT] Section */
+    .contact {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 228, 165, 0.2);
+    }
+
+    .contact-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: rgba(255, 240, 200, 0.06);
+      border: 1px solid rgba(255, 228, 165, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 240, 200, 0.13);
+      border-color: rgba(247, 201, 92, 0.45);
+    }
+
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .contact-left svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: var(--gold-bright);
+    }
+
+    .copy-state {
+      font-size: 0.72rem;
+      color: rgba(255, 228, 170, 0.65);
+      flex-shrink: 0;
+    }
+
+    .contact-item.copied .copy-state {
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 30px 22px 24px; border-radius: 22px; }
+      h1 { font-size: 1.9rem; }
+      .volume { width: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-dots"></div>
+  <div class="bg-glow"></div>
+
+  <div class="card-wrap">
+    <main class="card" id="card">
+      <div class="header">
+        <h1>skeptiq</h1>
+        <span class="badge">online</span>
+      </div>
+
+      <p class="bio">
+        Just someone wasting time on Discord. Big fan of the TVA and Invincible. Usually just lurking, chatting, or hanging around servers whenever I’m online, instead of doing anything productive.
+      </p>
+
+      <section class="player" aria-label="Music player">
+        <div class="player-top">
+          <button class="play-btn" id="playBtn" aria-label="Play or pause music">
+            <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="track-meta">
+            <div class="track-title" id="trackTitle">music.mp3</div>
+            <div class="track-sub" id="trackSub">Tap play to listen</div>
+          </div>
+          <div class="eq" id="eq">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="controls-row">
+          <input type="range" class="progress" id="progress" min="0" max="100" value="0" aria-label="Track progress" />
+          <span class="vol-icon" aria-hidden="true">♪</span>
+          <input type="range" class="volume" id="volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+        </div>
+        <audio id="audio" src="music.mp3" loop preload="metadata"></audio>
+      </section>
+
+      <section class="contact" aria-label="Contact links">
+        <div class="contact-title">[CONTACT]</div>
+        <div class="contact-list">
+          <button class="contact-item" type="button" data-copy="skeptiq.hq">
+            <span class="contact-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+              <span>Insta: skeptiq.hq</span>
+            </span>
+            <span class="copy-state">copy</span>
+          </button>
+
+          <button class="contact-item" type="button" data-copy="theskeptiq">
+            <span class="contact-left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+              <span>Discord: theskeptiq</span>
+            </span>
+            <span class="copy-state">copy</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = document.getElementById("playIcon");
+    const progress = document.getElementById("progress");
+    const volume = document.getElementById("volume");
+    const eq = document.getElementById("eq");
+    const trackSub = document.getElementById("trackSub");
+
+    audio.volume = Number(volume.value);
+
+    const setPlayingUI = (playing) => {
+      eq.classList.toggle("playing", playing);
+      playIcon.innerHTML = playing
+        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+      if (playing) trackSub.textContent = "Now playing";
+      else if (trackSub.textContent === "Now playing") trackSub.textContent = "Paused";
+    };
+
+    playBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          setPlayingUI(true);
+        } catch {
+          trackSub.textContent = "Add music.mp3 to repo";
+          setPlayingUI(false);
+        }
+      } else {
+        audio.pause();
+        setPlayingUI(false);
+      }
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+      }
+    });
+
+    progress.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+      }
+    });
+
+    volume.addEventListener("input", () => {
+      audio.volume = Number(volume.value);
+    });
+
+    audio.addEventListener("error", () => {
+      trackSub.textContent = "Upload music.mp3 to play";
+    });
+
+    // Subtle glass tilt on desktop hover
+    card.addEventListener("mousemove", (e) => {
+      if (window.innerWidth < 768) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // Click-to-copy contact IDs
+    document.querySelectorAll(".contact-item").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const value = btn.dataset.copy;
+        const label = btn.querySelector(".copy-state");
+        try {
+          await navigator.clipboard.writeText(value);
+          btn.classList.add("copied");
+          label.textContent = "copied!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            label.textContent = "copy";
+          }, 1500);
+        } catch {
+          label.textContent = value;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
