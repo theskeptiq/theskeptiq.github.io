@@ -2293,6 +2293,18 @@
         transition-duration: 0.001ms !important;
       }
     }
+    .status.is-unknown { color: #a8b3c7; border-color: rgba(168,179,199,0.3); background: rgba(168,179,199,0.08); }
+    .status.is-unknown .status-dot { background: #a8b3c7; box-shadow: none; animation: none; }
+    .greeting { font-size: 0.78rem; color: var(--text-muted); margin-top: -6px; }
+    .greeting[hidden] { display: none; }
+    .icon-box img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+    .variant { margin: auto; width: min(330px, calc(100vw - 32px)); padding: 24px 22px; border-radius: 20px; text-align: center;
+      color: var(--text-main); background: var(--bg-dark); border: 1px solid var(--accent-gold); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .variant::backdrop { background: rgba(2,4,9,0.7); backdrop-filter: blur(6px); }
+    .variant-kicker { font-size: 0.74rem; color: var(--accent-gold); text-transform: uppercase; }
+    .variant-id { font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; font-weight: 700; margin: 8px 0; }
+    .variant-charge { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
+    .variant-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
   </style>
 </head>
 <body>
@@ -2333,8 +2345,9 @@
             <div class="emblem" aria-hidden="true">S</div>
           </div>
           <h1>skeptiq</h1>
-          <span class="status" id="statusBadge"><span class="status-dot"></span><span id="statusText">online</span></span>
-          <div class="meta-line" data-i18n="meta">Lurking · Active</div>
+          <span class="status is-unknown" id="statusBadge"><span class="status-dot"></span><span id="statusText">checking…</span></span>
+          <div class="meta-line" id="metaLine">Lurking</div>
+          <div class="greeting" id="greeting" hidden></div>
           <div class="presence-box" id="presenceBox" hidden>
             <div class="presence-custom" id="presenceCustom" hidden></div>
             <div class="presence-activity" id="presenceActivity" hidden>
@@ -2343,6 +2356,7 @@
                 <span class="presence-kicker" id="presenceKicker"></span>
                 <span class="presence-name" id="presenceName"></span>
                 <span class="presence-detail" id="presenceDetail" hidden></span>
+                <span class="presence-detail" id="presenceTime" hidden></span>
               </div>
             </div>
           </div>
@@ -2511,6 +2525,7 @@
             <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> <span data-i18n="seek">seek</span></span>
           </div>
           <button class="share-btn lang-btn" id="langBtn" type="button" lang="ar">العربية</button>
+          <button class="share-btn" id="variantBtn" type="button" data-i18n="variantBtn">My Variant</button>
           <button class="share-btn" id="zenBtn" type="button" data-i18n="zenMode">Zen</button>
           <button class="share-btn" id="pruneBtn" type="button" data-i18n="prune">Prune</button>
           <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Themes">
@@ -2541,6 +2556,16 @@
       <span id="zenTrackLabel">TVA · Loki OST</span>
     </button>
   </div>
+
+  <dialog class="variant" id="variantBox">
+    <div class="variant-kicker" data-i18n="variantTitle">TVA · Variant file</div>
+    <div class="variant-id" id="variantId" dir="ltr"></div>
+    <p class="variant-charge" id="variantCharge"></p>
+    <div class="variant-actions">
+      <button class="share-btn" id="variantCopy" type="button" data-i18n="variantCopy">Copy my file</button>
+      <button class="share-btn" id="variantClose" type="button" data-i18n="close">Close</button>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot" aria-hidden="true"></span>
@@ -2635,6 +2660,34 @@
         inviteCopied: "Invite copied · opening Discord",
         pruned: "Timeline pruned",
         restored: "Timeline restored",
+        checking: "checking…",
+        unknown: "status unavailable",
+        metaAway: "Lurking · Away",
+        metaBusy: "Lurking · Busy",
+        greetSleep: "Probably asleep right now",
+        greetAway: "Not around right now",
+        greetBusy: "Busy, try later",
+        greetIdle: "Stepped away for a bit",
+        greetLate: "Still up this late",
+        greetHere: "Around, say hi",
+        justNow: "just started",
+        since: (h, m) => (h ? `for ${h}h ${m}m` : `for ${m} min`),
+        members: (n) => `${n} members`,
+        variantBtn: "My Variant",
+        variantTitle: "TVA · Variant file",
+        variantCopy: "Copy my file",
+        variantCopied: "Variant file copied",
+        close: "Close",
+        variantShare: (id, c) => `I am Variant ${id}. Charge: ${c}`,
+        charges: [
+          "Said \u201cone last game\u201d and played until sunrise.",
+          "Lurked in a server for a year without saying hi.",
+          "Skipped the intro of a show you had never seen.",
+          "Replied \u201clol\u201d with a completely straight face.",
+          "Opened the fridge five times expecting new food.",
+          "Created a timeline where homework gets done on time.",
+          "Left a friend on read, then posted a meme.",
+        ],
       },
       ar: {
         online: "متصل",
@@ -2705,6 +2758,34 @@
         inviteCopied: "تم نسخ الدعوة · جارٍ فتح ديسكورد",
         pruned: "تم تقليم الخط الزمني",
         restored: "تمت استعادة الخط الزمني",
+        checking: "جارٍ التحقق…",
+        unknown: "الحالة غير متاحة",
+        metaAway: "أراقب بصمت · بعيد",
+        metaBusy: "أراقب بصمت · مشغول",
+        greetSleep: "غالباً نايم الآن",
+        greetAway: "غير موجود حالياً",
+        greetBusy: "مشغول، جرّب لاحقاً",
+        greetIdle: "ابتعد قليلاً",
+        greetLate: "ما زال سهراناً",
+        greetHere: "موجود، سلّم عليه",
+        justNow: "بدأ الآن",
+        since: (h, m) => (h ? `منذ ${h} س ${m} د` : `منذ ${m} دقيقة`),
+        members: (n) => `الأعضاء: ${n}`,
+        variantBtn: "ملفي",
+        variantTitle: "TVA · ملف المتغيّر",
+        variantCopy: "انسخ ملفي",
+        variantCopied: "تم نسخ ملف المتغيّر",
+        close: "إغلاق",
+        variantShare: (id, c) => `أنا المتغيّر ${id}. التهمة: ${c}`,
+        charges: [
+          "قال «آخر قيم» ولعب حتى الصباح.",
+          "راقب سيرفراً سنة كاملة دون أن يسلّم.",
+          "تخطّى مقدمة مسلسل لم يشاهده من قبل.",
+          "كتب «ههههه» بوجه جامد تماماً.",
+          "فتح الثلاجة خمس مرات ينتظر أكلاً جديداً.",
+          "أنشأ خطاً زمنياً تُنجز فيه الواجبات في وقتها.",
+          "ترك صديقه دون رد ثم نشر ميم.",
+        ],
       },
     };
 
@@ -2800,10 +2881,11 @@
     let audioLoading = false;
     let wantPlaying = false;
     let playWhenReady = false;
-    let currentStatus = "online";
+    let currentStatus = "checking";
     let currentPresenceData = null;
     let currentTheme = "normal";
     let serverOnlineCount = null;
+    let serverMemberCount = null;
     let isPlayingNow = false;
     let quoteIdx = 0;
     audio.volume = targetVol;
@@ -2869,14 +2951,20 @@
     };
 
     const syncStatusUI = () => {
-      statusBadge.className = `status is-${currentStatus}`;
+      const known = ["online", "idle", "dnd", "offline"].includes(currentStatus);
+      statusBadge.className = `status is-${known ? currentStatus : "unknown"}`;
       statusText.textContent = t(currentStatus);
+      const metaKey = { online: "meta", idle: "metaAway", offline: "metaAway", dnd: "metaBusy" }[currentStatus];
+      $("metaLine").textContent = t(metaKey || "tagLurking");
+      syncGreeting();
     };
 
     const syncServerUI = () => {
-      serverLine.textContent = Number.isInteger(serverOnlineCount)
+      let text = Number.isInteger(serverOnlineCount)
         ? t("discordServerOnline", serverOnlineCount)
         : t("discordServer");
+      if (Number.isInteger(serverMemberCount)) text += ` · ${t("members", serverMemberCount)}`;
+      serverLine.textContent = text;
     };
 
     const syncDateLine = (now = new Date()) => {
@@ -3144,7 +3232,9 @@
       }
     };
 
+    let fadeTimer = null;
     const stopFade = () => {
+      clearTimeout(fadeTimer);
       if (fadeRaf !== null) {
         cancelAnimationFrame(fadeRaf);
         fadeRaf = null;
@@ -3164,10 +3254,16 @@
           fadeRaf = requestAnimationFrame(step);
         } else {
           fadeRaf = null;
+          clearTimeout(fadeTimer);
           if (onDone) onDone();
         }
       };
       fadeRaf = requestAnimationFrame(step);
+      fadeTimer = setTimeout(() => {
+        stopFade();
+        audio.volume = to;
+        if (onDone) onDone();
+      }, duration + 150);
     };
 
     let lastShownSec = -1;
@@ -3373,7 +3469,7 @@
     if (probe.volume !== 0.5 || /iP(hone|ad|od)/.test(navigator.userAgent)) volume.hidden = true;
 
     const unlockOnce = (e) => {
-      if (e.target.closest("button, a, input, .controls-row, .contact-card")) return;
+      if (e.target.closest("button, a, input, dialog, .controls-row, .contact-card")) return;
       removeUnlock();
       if (!wantPlaying) startAudio();
     };
@@ -3423,6 +3519,7 @@
 
     document.addEventListener("keydown", async (e) => {
       const tag = e.target.tagName;
+      if ($("variantBox").open) return;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.code === "Space" && tag !== "BUTTON" && tag !== "A") {
         e.preventDefault();
@@ -3838,33 +3935,110 @@
           presenceArt.removeAttribute("data-src");
         }
         presenceActivity.hidden = false;
+        activityStart = active.type === 2 ? 0 : Number(active.timestamps?.start) || 0;
+        syncElapsed();
       } else {
+        activityStart = 0;
         presenceActivity.hidden = true;
       }
 
       presenceBox.hidden = presenceCustom.hidden && presenceActivity.hidden;
     };
 
+    const USER_ID = "1464991389455487087";
+    let lastSeen = 0;
+    let socket = null;
+    let heartbeat = null;
+    let live = false;
+
+    const applyPresence = (data) => {
+      if (!["online", "idle", "dnd", "offline"].includes(data?.discord_status)) return false;
+      lastSeen = Date.now();
+      currentPresenceData = data;
+      currentStatus = data.discord_status;
+      updateAvatar(data.discord_user);
+      syncStatusUI();
+      syncPresenceUI();
+      return true;
+    };
+
+    // Backup check, used only while the live connection is down
     const updateStatus = async () => {
-      const json = await getJSON("https://api.lanyard.rest/v1/users/1464991389455487087");
-      if (json?.data) {
-        currentPresenceData = json.data;
-        updateAvatar(json.data.discord_user);
-        const state = json.data.discord_status;
-        if (state && ["online", "idle", "dnd", "offline"].includes(state)) {
-          currentStatus = state;
-          syncStatusUI();
-        }
+      if (live) return;
+      const json = await getJSON(`https://api.lanyard.rest/v1/users/${USER_ID}`);
+      if (live) return;
+      if (!applyPresence(json?.data) && Date.now() - lastSeen > 60000) {
+        currentStatus = "unknown";
+        currentPresenceData = null;
+        syncStatusUI();
         syncPresenceUI();
       }
+    };
+
+    const connectStatus = () => {
+      if (!("WebSocket" in window)) return;
+      socket = new WebSocket("wss://api.lanyard.rest/socket");
+      socket.onmessage = (event) => {
+        let msg;
+        try { msg = JSON.parse(event.data); } catch { return; }
+        if (msg.op === 1) {
+          socket.send(JSON.stringify({ op: 2, d: { subscribe_to_id: USER_ID } }));
+          clearInterval(heartbeat);
+          heartbeat = setInterval(() => {
+            if (socket.readyState === 1) socket.send(JSON.stringify({ op: 3 }));
+          }, msg.d.heartbeat_interval);
+        } else if (msg.op === 0 && (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE")) {
+          if (applyPresence(msg.d)) live = true;
+        }
+      };
+      socket.onclose = () => {
+        live = false;
+        clearInterval(heartbeat);
+        setTimeout(connectStatus, 5000);
+      };
+    };
+
+    // ---- Greeting based on the owner's local time ----
+    const syncGreeting = () => {
+      const el = $("greeting");
+      if (!["online", "idle", "dnd", "offline"].includes(currentStatus) || !ownerClockFormatter) {
+        el.hidden = true;
+        return;
+      }
+      const hour = parseInt(ownerClockFormatter.format(new Date()), 10) % 24;
+      let key;
+      if (currentStatus === "offline") key = hour >= 1 && hour < 9 ? "greetSleep" : "greetAway";
+      else if (currentStatus === "dnd") key = "greetBusy";
+      else if (currentStatus === "idle") key = "greetIdle";
+      else key = hour < 5 ? "greetLate" : "greetHere";
+      el.textContent = t(key);
+      el.hidden = false;
+    };
+
+    // ---- How long the current activity has been running ----
+    let activityStart = 0;
+    const syncElapsed = () => {
+      const el = $("presenceTime");
+      const mins = Math.floor((Date.now() - activityStart) / 60000);
+      el.hidden = !activityStart || mins < 0;
+      if (el.hidden) return;
+      const h = Math.floor(mins / 60);
+      el.textContent = mins < 1 ? t("justNow") : t("since", h, mins % 60);
     };
 
     const updateServer = async () => {
       const json = await getJSON("https://discord.com/api/v10/invites/S2TQCxz3WW?with_counts=true");
       const online = json?.approximate_presence_count;
-      if (Number.isInteger(online)) {
-        serverOnlineCount = online;
-        syncServerUI();
+      if (Number.isInteger(online)) serverOnlineCount = online;
+      if (Number.isInteger(json?.approximate_member_count)) serverMemberCount = json.approximate_member_count;
+      syncServerUI();
+      const guild = json?.guild;
+      const box = serverLine.closest(".contact-item").querySelector(".icon-box");
+      if (guild?.id && guild.icon && !box.querySelector("img")) {
+        const img = new Image();
+        img.alt = "";
+        img.onload = () => box.replaceChildren(img);
+        img.src = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=64`;
       }
     };
 
@@ -3962,9 +4136,39 @@
     applyLanguage(lang);
     if (new Date().getMonth() === 0 && new Date().getDate() === 1) setTimeout(burst, 2250);
     updateStatus();
+    connectStatus();
     updateServer();
+    setInterval(() => { if (!document.hidden) { syncElapsed(); syncGreeting(); } }, 30000);
     setInterval(() => { if (!document.hidden) updateStatus(); }, 30000);
     setInterval(() => { if (!document.hidden) updateServer(); }, 120000);
+
+    // ---- TVA variant file: one per visitor, remembered in the browser ----
+    const variantBox = $("variantBox");
+    let variantNo = parseInt(prefs.get("skeptiq.variant"), 10);
+    if (!(variantNo >= 1000 && variantNo <= 9999)) {
+      variantNo = 1000 + Math.floor(Math.random() * 9000);
+      prefs.set("skeptiq.variant", variantNo);
+    }
+    const variantName = () => `L${variantNo}`;
+    const variantCharge = () => t("charges")[variantNo % t("charges").length];
+    const syncVariant = () => {
+      $("variantId").textContent = variantName();
+      $("variantCharge").textContent = variantCharge();
+    };
+    $("variantBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      syncVariant();
+      if (variantBox.showModal) variantBox.showModal();
+      else variantBox.setAttribute("open", "");
+    });
+    $("variantClose").addEventListener("click", () => variantBox.close());
+    variantBox.addEventListener("click", (e) => { if (e.target === variantBox) variantBox.close(); });
+    $("variantCopy").addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const ok = await copyText(`${t("variantShare", variantName(), variantCharge())}\nhttps://theskeptiq.github.io/`);
+      variantBox.close();
+      showToast(t(ok ? "variantCopied" : "failedCap"), !ok);
+    });
 
     // ---- Cinematic TVA Prune Effect ----
     const emberPalette = ["#f5c97a", "#ffb668", "#ff9c82", "#8ec5ff"];
