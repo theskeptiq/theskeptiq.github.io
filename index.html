@@ -20,9 +20,7 @@
   <link rel="preload" as="image" href="bg.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -38,13 +36,38 @@
       --accent-mint: #98e6c6;
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-hover: rgba(255, 255, 255, 0.24);
-      --glass-highlight: rgba(255, 255, 255, 0.36);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
       --text-main: #f7f9fd;
-      --text-muted: rgba(232, 239, 250, 0.88);
-      --text-dim: rgba(208, 220, 240, 0.78);
+      --text-muted: rgba(235, 241, 252, 0.9);
+      --text-dim: rgba(216, 226, 244, 0.82);
+      --card-bg-a: rgba(255, 255, 255, 0.065);
+      --card-bg-b: rgba(9, 15, 27, 0.72);
+      --card-bg-c: rgba(5, 9, 18, 0.84);
+      --side-bg-a: rgba(6, 11, 21, 0.48);
+      --side-bg-b: rgba(4, 8, 16, 0.62);
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    /* High-contrast TVA Amber Retro theme (replaces muddy mix-blend-mode overlay) */
+    .is-retro {
+      --bg-dark: #0d0804;
+      --accent-blue: #ffc46b;
+      --accent-coral: #ff9a3c;
+      --accent-gold: #ffe09e;
+      --accent-mint: #ffbf5e;
+      --glass-border: rgba(255, 196, 107, 0.26);
+      --glass-border-hover: rgba(255, 214, 138, 0.46);
+      --glass-highlight: rgba(255, 226, 168, 0.38);
+      --text-main: #fff4df;
+      --text-muted: rgba(255, 232, 194, 0.92);
+      --text-dim: rgba(242, 206, 148, 0.84);
+      --card-bg-a: rgba(255, 178, 72, 0.065);
+      --card-bg-b: rgba(22, 13, 6, 0.84);
+      --card-bg-c: rgba(14, 8, 3, 0.92);
+      --side-bg-a: rgba(18, 11, 5, 0.68);
+      --side-bg-b: rgba(11, 6, 3, 0.78);
     }
 
     html {
@@ -66,12 +89,13 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
 
-    /* ==================== Ambient Background Stack (100% GPU composited) ==================== */
+    /* ==================== Ambient Background Stack (lighter, sharper GPU compositing) ==================== */
     .bg-aurora {
       position: fixed;
-      inset: -20%;
+      inset: -12%;
       z-index: -5;
       pointer-events: none;
       overflow: hidden;
@@ -81,90 +105,108 @@
     .aurora-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.42;
-      will-change: transform;
+      filter: blur(48px);
+      opacity: 0.32;
       transform: translate3d(0, 0, 0);
     }
 
     .orb-1 {
-      width: 58vw;
-      height: 58vw;
-      max-width: 780px;
-      max-height: 780px;
+      width: 52vw;
+      height: 52vw;
+      max-width: 720px;
+      max-height: 720px;
       top: 6%;
       left: 0%;
-      background: radial-gradient(circle, rgba(142, 197, 255, 0.48) 0%, transparent 68%);
-      animation: orbDriftA 28s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(142, 197, 255, 0.42) 0%, transparent 66%);
+      animation: orbDriftA 30s ease-in-out infinite alternate;
     }
 
     .orb-2 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 640px;
-      max-height: 640px;
+      width: 44vw;
+      height: 44vw;
+      max-width: 600px;
+      max-height: 600px;
       top: 22%;
       left: 30%;
-      background: radial-gradient(circle, rgba(255, 156, 130, 0.36) 0%, transparent 68%);
-      animation: orbDriftB 32s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(255, 156, 130, 0.32) 0%, transparent 66%);
+      animation: orbDriftB 34s ease-in-out infinite alternate;
     }
 
     .orb-3 {
-      width: 50vw;
-      height: 50vw;
-      max-width: 680px;
-      max-height: 680px;
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
       bottom: 4%;
       right: 4%;
-      background: radial-gradient(circle, rgba(152, 230, 198, 0.4) 0%, transparent 68%);
-      animation: orbDriftC 26s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(152, 230, 198, 0.34) 0%, transparent 66%);
+      animation: orbDriftC 28s ease-in-out infinite alternate;
     }
 
     .orb-4 {
-      width: 38vw;
-      height: 38vw;
-      max-width: 520px;
-      max-height: 520px;
+      width: 34vw;
+      height: 34vw;
+      max-width: 480px;
+      max-height: 480px;
       top: 36%;
       right: 22%;
-      background: radial-gradient(circle, rgba(245, 201, 122, 0.3) 0%, transparent 68%);
-      animation: orbDriftD 24s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(245, 201, 122, 0.26) 0%, transparent 66%);
+      animation: orbDriftD 26s ease-in-out infinite alternate;
+    }
+
+    .is-retro .aurora-orb {
+      opacity: 0.22;
+      filter: blur(44px);
+    }
+
+    .is-retro .orb-1,
+    .is-retro .orb-3 {
+      background: radial-gradient(circle, rgba(255, 184, 77, 0.38) 0%, transparent 66%);
+    }
+
+    .is-retro .orb-2,
+    .is-retro .orb-4 {
+      background: radial-gradient(circle, rgba(255, 132, 38, 0.3) 0%, transparent 66%);
     }
 
     @keyframes orbDriftA {
-      from { transform: translate3d(-4%, -3%, 0) scale(1); }
-      to { transform: translate3d(8%, 6%, 0) scale(1.12); }
+      from { transform: translate3d(-3%, -2%, 0); }
+      to { transform: translate3d(6%, 5%, 0); }
     }
     @keyframes orbDriftB {
-      from { transform: translate3d(6%, -4%, 0) scale(1.06); }
-      to { transform: translate3d(-6%, 8%, 0) scale(0.96); }
+      from { transform: translate3d(5%, -3%, 0); }
+      to { transform: translate3d(-5%, 6%, 0); }
     }
     @keyframes orbDriftC {
-      from { transform: translate3d(4%, 6%, 0) scale(0.98); }
-      to { transform: translate3d(-9%, -5%, 0) scale(1.1); }
+      from { transform: translate3d(3%, 5%, 0); }
+      to { transform: translate3d(-7%, -4%, 0); }
     }
     @keyframes orbDriftD {
-      from { transform: translate3d(-5%, 4%, 0) scale(1); }
-      to { transform: translate3d(6%, -6%, 0) scale(1.14); }
+      from { transform: translate3d(-4%, 3%, 0); }
+      to { transform: translate3d(5%, -5%, 0); }
     }
 
-    /* High-resolution luminous wallpaper layered smoothly over the aurora */
+    /* Native-scale sharp wallpaper (no zoom-blurring from scale()) */
     .bg-wave {
       position: fixed;
-      inset: -4%;
+      inset: -12px;
       z-index: -4;
       background:
-        linear-gradient(180deg, rgba(4, 7, 13, 0.36) 0%, rgba(4, 7, 13, 0.14) 50%, rgba(4, 7, 13, 0.5) 100%),
+        linear-gradient(180deg, rgba(4, 7, 13, 0.38) 0%, rgba(4, 7, 13, 0.18) 50%, rgba(4, 7, 13, 0.56) 100%),
         url("bg.jpg") center / cover no-repeat;
-      animation: waveDrift 28s ease-in-out infinite alternate;
-      will-change: transform;
+      animation: waveDrift 32s ease-in-out infinite alternate;
       transform: translate3d(0, 0, 0);
       pointer-events: none;
+      transition: filter 0.35s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
+    }
+
+    .is-retro .bg-wave {
+      filter: sepia(0.75) saturate(1.15) contrast(1.06) brightness(0.62);
     }
 
     @keyframes waveDrift {
-      from { transform: scale(1.02) translate3d(-6px, -6px, 0); }
-      to { transform: scale(1.075) translate3d(6px, 6px, 0); }
+      from { transform: translate3d(-6px, -4px, 0); }
+      to { transform: translate3d(6px, 4px, 0); }
     }
 
     .bg-vignette {
@@ -172,17 +214,23 @@
       inset: 0;
       z-index: -3;
       background:
-        radial-gradient(circle at 50% 48%, transparent 24%, rgba(3, 6, 12, 0.72) 100%),
-        radial-gradient(ellipse at 14% 16%, rgba(142, 197, 255, 0.08), transparent 46%),
-        radial-gradient(ellipse at 86% 84%, rgba(152, 230, 198, 0.07), transparent 46%);
+        radial-gradient(circle at 50% 48%, transparent 26%, rgba(3, 6, 12, 0.72) 100%),
+        radial-gradient(ellipse at 14% 16%, rgba(142, 197, 255, 0.06), transparent 46%),
+        radial-gradient(ellipse at 86% 84%, rgba(152, 230, 198, 0.05), transparent 46%);
       pointer-events: none;
+    }
+
+    .is-retro .bg-vignette {
+      background:
+        radial-gradient(circle at 50% 48%, transparent 22%, rgba(12, 6, 2, 0.82) 100%),
+        radial-gradient(ellipse at 50% 10%, rgba(255, 168, 52, 0.08), transparent 50%);
     }
 
     .bg-grain {
       position: fixed;
       inset: 0;
       z-index: -2;
-      opacity: 0.032;
+      opacity: 0.018;
       pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -200,7 +248,7 @@
       width: 100%;
       max-width: 780px;
       position: relative;
-      animation: cardEnter 0.95s var(--ease-out) both;
+      animation: cardEnter 0.9s var(--ease-out) both;
       transition: opacity 0.45s var(--ease-smooth), filter 0.45s var(--ease-smooth), transform 0.5s var(--ease-out);
     }
 
@@ -212,36 +260,39 @@
     }
 
     @keyframes cardEnter {
-      from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.975); }
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.978); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Ambient halo behind card (breathes warm gold while playing) */
+    /* Refined tighter halo behind card */
     .card-halo {
       position: absolute;
-      inset: -3px;
-      border-radius: 34px;
-      background: linear-gradient(125deg, rgba(142, 197, 255, 0.38), rgba(255, 156, 130, 0.28), rgba(245, 201, 122, 0.34), rgba(152, 230, 198, 0.34));
-      filter: blur(34px);
-      opacity: 0.24;
-      transition: opacity 0.8s var(--ease-smooth);
-      will-change: opacity, transform;
+      inset: -2px;
+      border-radius: 32px;
+      background: linear-gradient(125deg, rgba(142, 197, 255, 0.34), rgba(255, 156, 130, 0.24), rgba(245, 201, 122, 0.3), rgba(152, 230, 198, 0.3));
+      filter: blur(22px);
+      opacity: 0.18;
+      transition: opacity 0.7s var(--ease-smooth);
       transform: translate3d(0, 0, 0);
       pointer-events: none;
       z-index: 0;
     }
 
+    .is-retro .card-halo {
+      background: linear-gradient(125deg, rgba(255, 196, 107, 0.32), rgba(255, 146, 48, 0.26));
+    }
+
     .card-wrap.is-playing .card-halo {
-      opacity: 0.48;
+      opacity: 0.38;
       animation: haloPulse 4.6s ease-in-out infinite;
     }
 
     @keyframes haloPulse {
-      0%, 100% { opacity: 0.34; transform: scale(1) translate3d(0, 0, 0); }
-      50% { opacity: 0.54; transform: scale(1.018) translate3d(0, 0, 0); }
+      0%, 100% { opacity: 0.28; transform: scale(1) translate3d(0, 0, 0); }
+      50% { opacity: 0.44; transform: scale(1.012) translate3d(0, 0, 0); }
     }
 
-    /* Main Frosted Glass Card */
+    /* Main Frosted Glass Card (crisper blur + higher readability) */
     .card {
       position: relative;
       z-index: 1;
@@ -251,29 +302,29 @@
       grid-template-columns: 242px 1fr;
       border-radius: 30px;
       background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.088) 0%, rgba(10, 16, 29, 0.56) 44%, rgba(5, 9, 18, 0.74) 100%);
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
+        linear-gradient(155deg, var(--card-bg-a) 0%, var(--card-bg-b) 44%, var(--card-bg-c) 100%);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
       border: 1px solid var(--glass-border);
       box-shadow:
-        0 48px 120px rgba(0, 0, 0, 0.7),
-        0 12px 32px rgba(0, 0, 0, 0.38),
+        0 40px 100px rgba(0, 0, 0, 0.68),
+        0 10px 28px rgba(0, 0, 0, 0.36),
         inset 0 1px 0 var(--glass-highlight),
         inset 0 0 0 1px rgba(255, 255, 255, 0.03),
         inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       overflow: hidden;
       will-change: transform;
       transform: translate3d(0, 0, 0);
-      transition: border-color 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+      transition: border-color 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), background 0.35s var(--ease-smooth);
     }
 
     .card-wrap.is-playing .card {
-      border-color: rgba(245, 201, 122, 0.3);
+      border-color: rgba(245, 201, 122, 0.34);
       box-shadow:
-        0 48px 120px rgba(0, 0, 0, 0.72),
-        0 12px 34px rgba(0, 0, 0, 0.4),
-        0 0 42px rgba(245, 201, 122, 0.08),
-        inset 0 1px 0 rgba(255, 240, 210, 0.4),
+        0 40px 100px rgba(0, 0, 0, 0.72),
+        0 12px 32px rgba(0, 0, 0, 0.4),
+        0 0 36px rgba(245, 201, 122, 0.08),
+        inset 0 1px 0 rgba(255, 240, 210, 0.38),
         inset 0 0 0 1px rgba(245, 201, 122, 0.05),
         inset 0 -1px 0 rgba(255, 255, 255, 0.06);
     }
@@ -286,8 +337,8 @@
       right: 7%;
       height: 1px;
       z-index: 3;
-      background: linear-gradient(90deg, transparent, rgba(142, 197, 255, 0.72), rgba(255, 255, 255, 0.92), rgba(245, 201, 122, 0.7), rgba(152, 230, 198, 0.72), transparent);
-      opacity: 0.78;
+      background: linear-gradient(90deg, transparent, var(--accent-blue), rgba(255, 255, 255, 0.9), var(--accent-gold), var(--accent-mint), transparent);
+      opacity: 0.72;
       pointer-events: none;
     }
 
@@ -300,31 +351,42 @@
       border-radius: inherit;
       background: linear-gradient(
         132deg,
-        rgba(142, 197, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.03) 20%,
+        rgba(142, 197, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 20%,
         transparent 40%,
         transparent 68%,
-        rgba(152, 230, 198, 0.09) 100%
+        rgba(152, 230, 198, 0.06) 100%
       );
       pointer-events: none;
     }
 
-    /* Pure GPU-composited cursor glare layer (zero repaints on mousemove!) */
+    .is-retro .card::before {
+      background: linear-gradient(
+        132deg,
+        rgba(255, 196, 107, 0.08) 0%,
+        rgba(255, 232, 190, 0.02) 20%,
+        transparent 42%,
+        transparent 70%,
+        rgba(255, 146, 48, 0.06) 100%
+      );
+    }
+
+    /* GPU-composited cursor glare layer */
     .card-glare {
       position: absolute;
       top: 0;
       left: 0;
-      width: 540px;
-      height: 540px;
-      margin: -270px 0 0 -270px;
+      width: 520px;
+      height: 520px;
+      margin: -260px 0 0 -260px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 0%, rgba(142, 197, 255, 0.04) 36%, transparent 68%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.095) 0%, rgba(142, 197, 255, 0.035) 36%, transparent 66%);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
       will-change: transform, opacity;
       transform: translate3d(50%, 50%, 0);
-      transition: opacity 0.4s var(--ease-smooth);
+      transition: opacity 0.35s var(--ease-smooth);
     }
 
     .card:hover .card-glare {
@@ -340,13 +402,13 @@
     .reveal {
       opacity: 0;
       transform: translate3d(0, 12px, 0);
-      animation: itemReveal 0.72s var(--ease-out) forwards;
+      animation: itemReveal 0.68s var(--ease-out) forwards;
     }
-    .d1 { animation-delay: 0.08s; }
-    .d2 { animation-delay: 0.16s; }
-    .d3 { animation-delay: 0.24s; }
-    .d4 { animation-delay: 0.32s; }
-    .d5 { animation-delay: 0.4s; }
+    .d1 { animation-delay: 0.06s; }
+    .d2 { animation-delay: 0.14s; }
+    .d3 { animation-delay: 0.22s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.38s; }
 
     @keyframes itemReveal {
       to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -367,9 +429,13 @@
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      background: linear-gradient(180deg, rgba(6, 11, 21, 0.42) 0%, rgba(4, 8, 16, 0.54) 100%);
+      background: linear-gradient(180deg, var(--side-bg-a) 0%, var(--side-bg-b) 100%);
       border-right: 1px solid rgba(255, 255, 255, 0.085);
       gap: 22px;
+    }
+
+    .is-retro .side {
+      border-right-color: rgba(255, 196, 107, 0.16);
     }
 
     .identity {
@@ -393,10 +459,14 @@
       position: absolute;
       inset: -2px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
       animation: orbitSpin 22s linear infinite;
       will-change: transform;
       pointer-events: none;
+    }
+
+    .is-retro .emblem-ring {
+      border-color: rgba(255, 196, 107, 0.34);
     }
 
     .emblem-ring::after {
@@ -409,7 +479,7 @@
       border-radius: 50%;
       transform: translateX(-50%);
       background: var(--accent-gold);
-      box-shadow: 0 0 10px var(--accent-gold), 0 0 18px rgba(245, 201, 122, 0.6);
+      box-shadow: 0 0 10px var(--accent-gold), 0 0 16px rgba(245, 201, 122, 0.55);
     }
 
     @keyframes orbitSpin {
@@ -429,10 +499,10 @@
       font-weight: 700;
       color: #ffffff;
       background: linear-gradient(140deg, rgba(142, 197, 255, 0.32), rgba(255, 156, 130, 0.24) 48%, rgba(152, 230, 198, 0.26));
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.38);
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
         inset 0 -10px 22px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       user-select: none;
@@ -441,11 +511,16 @@
       transition: transform 0.45s var(--ease-spring), box-shadow 0.4s var(--ease-smooth);
     }
 
+    .is-retro .emblem {
+      background: linear-gradient(140deg, rgba(255, 196, 107, 0.36), rgba(255, 136, 38, 0.28));
+      border-color: rgba(255, 214, 138, 0.5);
+    }
+
     .emblem::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, transparent 46%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 46%);
       pointer-events: none;
       z-index: 2;
     }
@@ -453,9 +528,9 @@
     .emblem:hover {
       transform: translate3d(0, -3px, 0) scale(1.055);
       box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.52),
-        0 0 36px rgba(142, 197, 255, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        0 22px 46px rgba(0, 0, 0, 0.52),
+        0 0 30px rgba(142, 197, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.68);
     }
 
     .emblem:active {
@@ -483,6 +558,14 @@
       animation: titleShimmer 10s ease-in-out infinite;
     }
 
+    .is-retro h1 {
+      background: linear-gradient(100deg, #fff6e0 8%, #ffd07a 46%, #ff9e42 94%);
+      background-size: 220% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     @keyframes titleShimmer {
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -493,16 +576,16 @@
       align-items: center;
       gap: 7px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #dcf9ec;
       padding: 5px 12px;
       border-radius: 999px;
       background: rgba(152, 230, 198, 0.12);
       border: 1px solid rgba(152, 230, 198, 0.34);
-      box-shadow: 0 0 22px rgba(152, 230, 198, 0.08);
+      box-shadow: 0 0 18px rgba(152, 230, 198, 0.08);
       transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease;
     }
 
@@ -525,13 +608,19 @@
     .status.is-idle .status-dot { background: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); }
     .status.is-dnd { color: #ffd9d0; border-color: rgba(255, 110, 110, 0.45); background: rgba(255, 110, 110, 0.12); }
     .status.is-dnd .status-dot { background: #ff6e6e; box-shadow: 0 0 10px #ff6e6e; }
-    .status.is-offline { color: var(--text-dim); border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); }
-    .status.is-offline .status-dot { background: #8b93a5; box-shadow: none; animation: none; }
+    .status.is-offline { color: var(--text-dim); border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); }
+    .status.is-offline .status-dot { background: #9aa3b5; box-shadow: none; animation: none; }
+
+    .is-retro .status {
+      color: #ffe8b8;
+      border-color: rgba(255, 196, 107, 0.42);
+      background: rgba(255, 184, 77, 0.12);
+    }
 
     .meta-line {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
@@ -539,44 +628,44 @@
     .timeline-box {
       width: 100%;
       margin-top: 4px;
-      padding: 11px 12px;
+      padding: 12px 12px;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.095);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       transition: border-color 0.3s ease, background 0.3s ease;
     }
 
     .timeline-box:hover {
-      background: rgba(255, 255, 255, 0.058);
-      border-color: rgba(245, 201, 122, 0.25);
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(245, 201, 122, 0.28);
     }
 
     .timeline-label {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.11em;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--accent-gold);
-      opacity: 0.94;
     }
 
     .timeline-clock {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 500;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--text-main);
       font-variant-numeric: tabular-nums;
     }
 
     .timeline-date {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
       color: var(--text-dim);
     }
 
@@ -600,13 +689,19 @@
 
     .tag {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: #eef4fc;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4.5px 10px;
       border-radius: 999px;
       transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .is-retro .tag {
+      color: #fff0d1;
+      border-color: rgba(255, 196, 107, 0.24);
+      background: rgba(255, 180, 68, 0.08);
     }
 
     .tag:hover {
@@ -655,9 +750,9 @@
       align-items: center;
       gap: 7px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent-blue);
     }
@@ -673,10 +768,9 @@
 
     .section-code {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       color: var(--text-dim);
-      opacity: 0.88;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
     }
 
     .bio {
@@ -696,14 +790,19 @@
     .detail-pill {
       padding: 10px 12px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.042);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.048);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       text-align: left;
       display: flex;
       flex-direction: column;
       gap: 3px;
       min-width: 0;
+    }
+
+    .is-retro .detail-pill {
+      background: rgba(255, 184, 77, 0.055);
+      border-color: rgba(255, 196, 107, 0.2);
     }
 
     button.detail-pill {
@@ -726,15 +825,15 @@
 
     .detail-k {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-dim);
     }
 
     .detail-v {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.87rem;
+      font-size: 0.89rem;
       font-weight: 600;
       color: var(--text-main);
       white-space: nowrap;
@@ -752,19 +851,24 @@
       margin-top: 10px;
       padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(5, 9, 17, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.085);
+      background: rgba(5, 9, 17, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-dim);
       cursor: pointer;
       text-align: left;
       transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-out);
     }
 
+    .is-retro .quote-bar {
+      background: rgba(14, 8, 3, 0.56);
+      border-color: rgba(255, 196, 107, 0.22);
+    }
+
     .quote-bar:hover {
-      border-color: rgba(142, 197, 255, 0.34);
-      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(142, 197, 255, 0.36);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .quote-bar:active {
@@ -787,8 +891,8 @@
     .quote-src {
       color: var(--accent-gold);
       flex-shrink: 0;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -799,12 +903,17 @@
       gap: 13px;
       padding: 15px 18px;
       border-radius: 19px;
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.048) 0%, rgba(5, 9, 17, 0.56) 100%);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.05) 0%, rgba(5, 9, 17, 0.62) 100%);
       border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
         0 12px 30px rgba(0, 0, 0, 0.32);
       transition: border-color 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+    }
+
+    .is-retro .player {
+      background: linear-gradient(150deg, rgba(255, 184, 77, 0.06) 0%, rgba(12, 7, 3, 0.72) 100%);
+      border-color: rgba(255, 196, 107, 0.22);
     }
 
     .player.is-playing {
@@ -812,7 +921,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.14),
         0 14px 34px rgba(0, 0, 0, 0.36),
-        0 0 32px rgba(245, 201, 122, 0.14);
+        0 0 28px rgba(245, 201, 122, 0.12);
     }
 
     .player-top {
@@ -839,9 +948,14 @@
       transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
     }
 
+    .is-retro .play-btn {
+      background: linear-gradient(135deg, rgba(255, 196, 107, 0.38), rgba(255, 136, 38, 0.32));
+      border-color: rgba(255, 218, 150, 0.54);
+    }
+
     .play-btn:hover {
       transform: scale(1.08);
-      box-shadow: 0 0 28px rgba(245, 201, 122, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+      box-shadow: 0 0 24px rgba(245, 201, 122, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.62);
     }
 
     .play-btn:active {
@@ -889,7 +1003,7 @@
       position: absolute;
       inset: 1px;
       border-radius: 50%;
-      background: conic-gradient(from 30deg, rgba(255, 255, 255, 0.26), transparent 55deg, transparent 180deg, rgba(142, 197, 255, 0.22), transparent 245deg);
+      background: conic-gradient(from 30deg, rgba(255, 255, 255, 0.24), transparent 55deg, transparent 180deg, rgba(142, 197, 255, 0.2), transparent 245deg);
       pointer-events: none;
     }
 
@@ -914,7 +1028,7 @@
 
     .track-sub {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-dim);
       margin-top: 2px;
       white-space: nowrap;
@@ -924,15 +1038,15 @@
 
     .loop-btn {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-dim);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 999px;
-      padding: 4px 9px;
+      padding: 4.5px 10px;
       cursor: pointer;
       flex-shrink: 0;
       transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.2s var(--ease-spring);
@@ -944,6 +1058,11 @@
       color: var(--accent-mint);
       border-color: rgba(152, 230, 198, 0.44);
       background: rgba(152, 230, 198, 0.12);
+    }
+
+    .is-retro .loop-btn.is-active {
+      border-color: rgba(255, 196, 107, 0.46);
+      background: rgba(255, 184, 77, 0.14);
     }
 
     .eq {
@@ -991,9 +1110,9 @@
 
     .time {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--text-dim);
-      min-width: 34px;
+      min-width: 36px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1011,13 +1130,13 @@
     .scrub-tip {
       position: absolute;
       bottom: calc(100% + 4px);
-      left: clamp(22px, var(--tip-x, 0%), calc(100% - 22px));
+      left: clamp(24px, var(--tip-x, 0%), calc(100% - 24px));
       transform: translate3d(-50%, 5px, 0) scale(0.95);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       color: #ffffff;
-      background: rgba(8, 13, 24, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 13, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 7px;
       padding: 2px 7px;
       opacity: 0;
@@ -1058,13 +1177,13 @@
       border-radius: 50%;
       background: #ffffff;
       border: 1.5px solid rgba(10, 16, 28, 0.85);
-      box-shadow: 0 0 12px rgba(142, 197, 255, 0.65);
+      box-shadow: 0 0 10px rgba(142, 197, 255, 0.6);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.2s ease;
     }
 
     input[type="range"]:hover::-webkit-slider-thumb {
       transform: scale(1.24);
-      box-shadow: 0 0 16px rgba(245, 201, 122, 0.8);
+      box-shadow: 0 0 14px rgba(245, 201, 122, 0.75);
     }
 
     input[type="range"]::-moz-range-thumb {
@@ -1114,6 +1233,10 @@
       border-top: 1px solid rgba(255, 255, 255, 0.09);
     }
 
+    .is-retro .contact {
+      border-top-color: rgba(255, 196, 107, 0.16);
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1125,11 +1248,16 @@
       display: flex;
       align-items: stretch;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.048);
-      border: 1px solid rgba(255, 255, 255, 0.125);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       overflow: hidden;
       will-change: transform;
       transition: background 0.28s ease, border-color 0.28s ease, transform 0.36s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .is-retro .contact-card {
+      background: rgba(255, 184, 77, 0.06);
+      border-color: rgba(255, 196, 107, 0.22);
     }
 
     .contact-glow {
@@ -1152,7 +1280,7 @@
     }
 
     .contact-card:hover {
-      background: rgba(255, 255, 255, 0.088);
+      background: rgba(255, 255, 255, 0.09);
       border-color: rgba(142, 197, 255, 0.45);
       transform: translate3d(0, -2.5px, 0);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
@@ -1236,7 +1364,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.075);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
@@ -1258,15 +1386,15 @@
     }
 
     .platform {
-      font-size: 0.68rem;
-      letter-spacing: 0.07em;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-dim);
       line-height: 1.25;
     }
 
     .handle {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-main);
       white-space: nowrap;
@@ -1278,7 +1406,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       color: var(--text-dim);
       flex-shrink: 0;
       transition: color 0.2s ease;
@@ -1308,8 +1436,12 @@
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       color: var(--text-dim);
+    }
+
+    .is-retro .card-foot {
+      border-top-color: rgba(255, 196, 107, 0.16);
     }
 
     .kbd-hint {
@@ -1325,10 +1457,10 @@
       display: inline-block;
       padding: 1.5px 6px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.17);
       color: var(--text-muted);
-      font-size: 0.68rem;
+      font-size: 0.74rem;
     }
 
     .share-btn {
@@ -1336,15 +1468,20 @@
       align-items: center;
       gap: 6px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 999px;
-      padding: 5.5px 11.5px;
+      padding: 5.5px 12px;
       cursor: pointer;
       flex-shrink: 0;
       transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .is-retro .share-btn {
+      background: rgba(255, 184, 77, 0.08);
+      border-color: rgba(255, 196, 107, 0.26);
     }
 
     .share-btn:hover {
@@ -1354,11 +1491,16 @@
       transform: translate3d(0, -1px, 0);
     }
 
+    .is-retro .share-btn:hover {
+      background: rgba(255, 196, 107, 0.18);
+      border-color: rgba(255, 218, 150, 0.56);
+    }
+
     .share-btn:active { transform: translate3d(0, 0, 0) scale(0.96); }
 
     .share-btn svg {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -1378,11 +1520,11 @@
       align-items: center;
       gap: 8px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: #e9f9f2;
-      background: rgba(8, 13, 24, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(152, 230, 198, 0.45);
       padding: 9px 16px;
       border-radius: 999px;
@@ -1393,6 +1535,12 @@
       will-change: transform, opacity;
       transition: opacity 0.26s var(--ease-smooth), transform 0.38s var(--ease-out);
       z-index: 50;
+    }
+
+    .is-retro .toast {
+      color: #fff2d6;
+      background: rgba(20, 12, 5, 0.95);
+      border-color: rgba(255, 196, 107, 0.52);
     }
 
     .toast.show {
@@ -1419,7 +1567,7 @@
       box-shadow: 0 0 8px var(--accent-coral);
     }
 
-    /* ==================== Sacred Timeline Intro (zero SVG filter repaints) ==================== */
+    /* ==================== Sacred Timeline Intro ==================== */
     .intro {
       position: fixed;
       inset: 0;
@@ -1469,7 +1617,7 @@
       to { opacity: 0; transform: scale(1.03); visibility: hidden; }
     }
 
-    /* ==================== Prune & Retro Layers ==================== */
+    /* ==================== Prune & Subtle Retro Scanlines ==================== */
     .prune-layer {
       position: fixed;
       inset: 0;
@@ -1488,21 +1636,12 @@
       pointer-events: none;
     }
 
+    /* Clean subtle scanlines with zero blend-mode color destruction */
     .is-retro .retro-screen {
       display: block;
       background:
-        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
-        #ff9d1f;
-      mix-blend-mode: color;
-    }
-
-    .is-retro body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 46;
-      pointer-events: none;
-      background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.085) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.34) 100%);
     }
 
     .is-hidden *, .is-hidden *::before, .is-hidden *::after {
@@ -1517,6 +1656,7 @@
       font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif !important;
     }
     [dir="rtl"] .side { border-right: none; border-left: 1px solid rgba(255, 255, 255, 0.085); }
+    .is-retro[dir="rtl"] .side { border-left-color: rgba(255, 196, 107, 0.16); }
     [dir="rtl"] .detail-pill,
     [dir="rtl"] .quote-bar,
     [dir="rtl"] .contact-item { text-align: right; }
@@ -1537,8 +1677,8 @@
       .card-wrap { max-width: 480px; }
       .card {
         grid-template-columns: 1fr;
-        backdrop-filter: blur(18px) saturate(140%);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(125%);
+        -webkit-backdrop-filter: blur(12px) saturate(125%);
       }
       .side {
         padding: 32px 24px 22px;
@@ -1547,8 +1687,9 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.085);
         gap: 16px;
       }
+      .is-retro .side { border-bottom-color: rgba(255, 196, 107, 0.16); }
       [dir="rtl"] .side { border-left: none; }
-      .timeline-box { max-width: 225px; }
+      .timeline-box { max-width: 235px; }
       .main { padding: 24px 22px 22px; gap: 18px; }
       .bg-wave, .aurora-orb { animation: none; will-change: auto; }
       .disc { display: none; }
@@ -1620,8 +1761,8 @@
             <div class="emblem" aria-hidden="true">S</div>
           </div>
           <h1>skeptiq</h1>
-          <span class="status"><span class="status-dot"></span>online</span>
-          <div class="meta-line">Lurking · Active</div>
+          <span class="status" id="statusBadge"><span class="status-dot"></span><span id="statusText">online</span></span>
+          <div class="meta-line" data-i18n="meta">Lurking · Active</div>
           <div class="timeline-box" title="Your local time">
             <span class="timeline-label" id="timelineLabel">Timeline · Local</span>
             <span class="timeline-clock" id="clock">--:--:--</span>
@@ -1629,34 +1770,34 @@
           </div>
         </div>
         <div class="tags reveal d2" aria-label="Interests">
-          <span class="tag">Discord</span>
+          <span class="tag" data-i18n="tagDiscord">Discord</span>
           <span class="tag t-gold">TVA</span>
           <span class="tag t-coral">Invincible</span>
-          <span class="tag t-mint">Lurking</span>
+          <span class="tag t-mint" data-i18n="tagLurking">Lurking</span>
         </div>
       </aside>
 
       <div class="main">
         <section class="reveal d2" aria-label="About">
           <div class="section-head">
-            <div class="section-label">About</div>
+            <div class="section-label" data-i18n="about">About</div>
             <div class="section-code">01 / 03</div>
           </div>
-          <p class="bio">
+          <p class="bio" data-i18n="bio">
             Just someone wasting time on Discord. Big fan of the TVA and Invincible. Usually just lurking, chatting, or hanging around servers whenever I’m online, instead of doing anything productive.
           </p>
 
           <div class="details-grid" aria-label="Quick details">
             <div class="detail-pill">
-              <span class="detail-k">Vibe</span>
-              <span class="detail-v">Lurking</span>
+              <span class="detail-k" data-i18n="vibe">Vibe</span>
+              <span class="detail-v" data-i18n="tagLurking">Lurking</span>
             </div>
             <div class="detail-pill">
-              <span class="detail-k">Favorites</span>
+              <span class="detail-k" data-i18n="favorites">Favorites</span>
               <span class="detail-v">TVA · Invincible</span>
             </div>
             <button class="detail-pill" id="quickAudioBtn" type="button" aria-label="Toggle Loki OST soundtrack">
-              <span class="detail-k">Soundtrack</span>
+              <span class="detail-k" data-i18n="soundtrack">Soundtrack</span>
               <span class="detail-v" id="quickAudioVal">Loki OST</span>
             </button>
           </div>
@@ -1669,7 +1810,7 @@
 
         <section class="player-section reveal d3" aria-label="Soundtrack">
           <div class="section-head">
-            <div class="section-label">Soundtrack</div>
+            <div class="section-label" data-i18n="soundtrack">Soundtrack</div>
             <div class="section-code">02 / 03</div>
           </div>
           <div class="player" id="player">
@@ -1682,7 +1823,7 @@
                 <div class="track-title">TVA</div>
                 <div class="track-sub" id="trackSub">Natalie Holt · Loki OST</div>
               </div>
-              <button class="loop-btn is-active" id="loopBtn" type="button" aria-pressed="true" aria-label="Toggle loop">loop</button>
+              <button class="loop-btn is-active" id="loopBtn" type="button" aria-pressed="true" aria-label="Toggle loop" data-i18n="loop">loop</button>
               <div class="eq" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
@@ -1707,7 +1848,7 @@
 
         <section class="contact reveal d4" aria-label="Find me">
           <div class="section-head">
-            <div class="section-label">Find me</div>
+            <div class="section-label" data-i18n="findMe">Find me</div>
             <div class="section-code">03 / 03</div>
           </div>
           <div class="contact-grid" id="contactGrid">
@@ -1719,11 +1860,11 @@
                     <svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
                   </span>
                   <span class="handle-stack">
-                    <span class="platform">Insta</span>
+                    <span class="platform" data-i18n="insta">Insta</span>
                     <span class="handle">skeptiq.hq</span>
                   </span>
                 </span>
-                <span class="copy-state">copy</span>
+                <span class="copy-state" data-idle-key="copy" data-i18n="copy">copy</span>
               </button>
               <a class="contact-ext" href="https://www.instagram.com/skeptiq.hq/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile">
                 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M10 7h7v7"/></svg>
@@ -1738,11 +1879,11 @@
                     <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
                   </span>
                   <span class="handle-stack">
-                    <span class="platform">Discord</span>
+                    <span class="platform" data-i18n="tagDiscord">Discord</span>
                     <span class="handle">theskeptiq</span>
                   </span>
                 </span>
-                <span class="copy-state">copy</span>
+                <span class="copy-state" data-idle-key="copy" data-i18n="copy">copy</span>
               </button>
             </div>
 
@@ -1758,7 +1899,7 @@
                     <span class="handle">Skeptiq's TVA</span>
                   </span>
                 </span>
-                <span class="copy-state">join ↗</span>
+                <span class="copy-state" data-idle-key="join" data-i18n="join">join ↗</span>
               </a>
             </div>
           </div>
@@ -1766,20 +1907,20 @@
 
         <footer class="card-foot reveal d5">
           <div class="kbd-hint" aria-hidden="true">
-            <span><kbd class="kbd">Space</kbd> play</span>
+            <span><kbd class="kbd">Space</kbd> <span data-i18n="play">play</span></span>
             <span>·</span>
-            <span><kbd class="kbd">M</kbd> mute</span>
+            <span><kbd class="kbd">M</kbd> <span data-i18n="mute">mute</span></span>
             <span>·</span>
-            <span><kbd class="kbd">L</kbd> loop</span>
+            <span><kbd class="kbd">L</kbd> <span data-i18n="loop">loop</span></span>
             <span>·</span>
-            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> seek</span>
+            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> <span data-i18n="seek">seek</span></span>
           </div>
           <button class="share-btn lang-btn" id="langBtn" type="button" lang="ar">العربية</button>
-          <button class="share-btn" id="pruneBtn" type="button">Prune</button>
+          <button class="share-btn" id="pruneBtn" type="button" data-i18n="prune">Prune</button>
           <button class="share-btn retro-btn" id="retroBtn" type="button" aria-pressed="false">Retro</button>
           <button class="share-btn" id="shareBtn" type="button" aria-label="Copy page link">
             <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>
-            <span id="shareLabel">Copy link</span>
+            <span id="shareLabel" data-i18n="copyLink">Copy link</span>
           </button>
         </footer>
       </div>
@@ -1798,10 +1939,121 @@
     const CONFIG = {
       githubUsername: "",
       quotes: [
-        { text: "“For all time. Always.”", src: "TVA" },
-        { text: "“Think, Mark!”", src: "Invincible" },
-        { text: "“Usually just hanging around servers.”", src: "skeptiq" },
+        { key: "q1", src: "TVA" },
+        { key: "q2", src: "Invincible" },
+        { key: "q3", src: "skeptiq" },
       ],
+    };
+
+    const I18N = {
+      en: {
+        online: "online",
+        idle: "idle",
+        dnd: "do not disturb",
+        offline: "offline",
+        meta: "Lurking · Active",
+        timelineLocal: "Timeline · Local",
+        tagDiscord: "Discord",
+        tagLurking: "Lurking",
+        about: "About",
+        bio: "Just someone wasting time on Discord. Big fan of the TVA and Invincible. Usually just lurking, chatting, or hanging around servers whenever I’m online, instead of doing anything productive.",
+        vibe: "Vibe",
+        favorites: "Favorites",
+        soundtrack: "Soundtrack",
+        playing: "Playing",
+        q1: "“For all time. Always.”",
+        q2: "“Think, Mark!”",
+        q3: "“Usually just hanging around servers.”",
+        defaultSub: "Natalie Holt · Loki OST",
+        playingSub: "Now playing · Loki OST",
+        blockedSub: "Click play · Loki OST",
+        loadingSub: "Loading soundtrack…",
+        audioUnavailable: "Audio unavailable",
+        audioErrorToast: "Could not load the soundtrack",
+        loop: "loop",
+        play: "play",
+        mute: "mute",
+        seek: "seek",
+        findMe: "Find me",
+        insta: "Insta",
+        copy: "copy",
+        copied: "copied",
+        failed: "failed",
+        join: "join ↗",
+        discordServer: "Discord server",
+        discordServerOnline: (n) => `Discord server · ${n} online`,
+        countdown: (y, time) => `${y} in ${time}`,
+        happyNewYear: (y, bang = "") => `Happy New Year ${y}${bang}`,
+        copiedValue: (name, val) => `${name} copied · ${val}`,
+        copyFailed: (name) => `Could not copy ${name}`,
+        copyLink: "Copy link",
+        copiedBang: "Copied!",
+        failedCap: "Failed",
+        retro: "Retro",
+        normal: "Normal",
+        prune: "Prune",
+        loopOn: "Loop enabled",
+        loopOff: "Loop disabled",
+        linkCopied: "Page link copied",
+        linkFailed: "Could not copy page link",
+        inviteCopied: "Invite copied · opening Discord",
+        pruned: "Timeline pruned",
+        restored: "Timeline restored",
+      },
+      ar: {
+        online: "متصل",
+        idle: "خامل",
+        dnd: "عدم الإزعاج",
+        offline: "غير متصل",
+        meta: "أراقب بصمت · نشط",
+        timelineLocal: "التوقيت المحلي",
+        tagDiscord: "ديسكورد",
+        tagLurking: "مراقب صامت",
+        about: "نبذة عني",
+        bio: "مجرد شخص يضيّع وقته على ديسكورد، ومن أشد المعجبين بـ TVA و Invincible. غالباً أراقب بصمت أو أدردش أو أتجول في السيرفرات كلما كنت متصلاً، بدل أن أفعل أي شيء مفيد.",
+        vibe: "المزاج",
+        favorites: "المفضلة",
+        soundtrack: "الموسيقى",
+        playing: "يعمل الآن",
+        q1: "«في كل زمان. دائماً.»",
+        q2: "«فكّر يا مارك!»",
+        q3: "«غالباً أتجول في السيرفرات.»",
+        defaultSub: "ناتالي هولت · موسيقى Loki",
+        playingSub: "يعمل الآن · موسيقى Loki",
+        blockedSub: "اضغط تشغيل · موسيقى Loki",
+        loadingSub: "جارٍ تحميل الموسيقى…",
+        audioUnavailable: "الصوت غير متاح",
+        audioErrorToast: "تعذر تحميل الموسيقى",
+        loop: "تكرار",
+        play: "تشغيل",
+        mute: "كتم",
+        seek: "تقديم",
+        findMe: "تجدني هنا",
+        insta: "إنستغرام",
+        copy: "نسخ",
+        copied: "تم النسخ",
+        failed: "فشل",
+        join: "انضم ↗",
+        discordServer: "سيرفر ديسكورد",
+        discordServerOnline: (n) => `سيرفر ديسكورد · ${n} متصل`,
+        countdown: (y, time) => `باقي على ${y}: ${time}`,
+        happyNewYear: (y, bang = "") => `سنة ${y} سعيدة${bang}`,
+        copiedValue: (_name, val) => `تم النسخ · ${val}`,
+        copyFailed: (name) => `تعذر نسخ ${name}`,
+        copyLink: "نسخ الرابط",
+        copiedBang: "تم النسخ!",
+        failedCap: "فشل",
+        retro: "كلاسيكي",
+        normal: "عادي",
+        prune: "تقليم",
+        loopOn: "تم تشغيل التكرار",
+        loopOff: "تم إيقاف التكرار",
+        linkCopied: "تم نسخ رابط الصفحة",
+        linkFailed: "تعذر نسخ الرابط",
+        inviteCopied: "تم نسخ الدعوة · جارٍ فتح ديسكورد",
+        pruned: "تم تقليم الخط الزمني",
+        restored: "تمت استعادة الخط الزمني",
+      },
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1835,7 +2087,8 @@
     const shareBtn = $("shareBtn");
     const shareLabel = $("shareLabel");
     const contactGrid = $("contactGrid");
-    const statusEl = document.querySelector(".status");
+    const statusBadge = $("statusBadge");
+    const statusText = $("statusText");
     const serverLine = $("serverLine");
     const emblem = document.querySelector(".emblem");
     const intro = $("intro");
@@ -1847,12 +2100,16 @@
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
     const checkIconSvg = '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>';
-    const defaultSub = "Natalie Holt · Loki OST";
-    const blockedSub = "Click play · Loki OST";
 
     const prefs = {
       get(key) { try { return localStorage.getItem(key); } catch { return null; } },
       set(key, value) { try { localStorage.setItem(key, value); } catch {} },
+    };
+
+    let lang = prefs.get("skeptiq.lang") === "ar" ? "ar" : "en";
+    const t = (key, ...args) => {
+      const val = I18N[lang]?.[key] ?? I18N.en[key] ?? key;
+      return typeof val === "function" ? val(...args) : val;
     };
 
     const savedVol = parseFloat(prefs.get("skeptiq.volume"));
@@ -1869,8 +2126,13 @@
     let progressRaf = null;
     let autoplayBlocked = false;
     let audioFailed = false;
+    let audioLoading = false;
     let wantPlaying = false;
     let playWhenReady = false;
+    let currentStatus = "online";
+    let serverOnlineCount = null;
+    let isPlayingNow = false;
+    let quoteIdx = 0;
     audio.volume = targetVol;
 
     // Optional GitHub profile card from CONFIG
@@ -1891,7 +2153,7 @@
               <span class="handle"></span>
             </span>
           </span>
-          <span class="copy-state">copy</span>
+          <span class="copy-state" data-idle-key="copy" data-i18n="copy">copy</span>
         </button>
         <a class="contact-ext" href="https://github.com/${encodeURIComponent(gh)}" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
           <svg viewBox="0 0 24 24"><path d="M7 17 17 7M10 7h7v7"/></svg>
@@ -1902,7 +2164,7 @@
       contactGrid.appendChild(ghCard);
     }
 
-    // GPU-only contact spotlight with cached bounding rect per hover (no layout thrashing)
+    // GPU-only contact spotlight with cached bounding rect per hover
     let activeContactRect = null;
     let activeContactGlow = null;
     contactGrid.addEventListener("pointerover", (e) => {
@@ -1923,6 +2185,61 @@
       activeContactGlow = null;
     });
 
+    // Dynamic text sync helpers (no MutationObserver needed)
+    const syncTrackSub = () => {
+      if (audioLoading) trackSub.textContent = t("loadingSub");
+      else if (audioFailed) trackSub.textContent = t("audioUnavailable");
+      else if (isPlayingNow) trackSub.textContent = t("playingSub");
+      else if (autoplayBlocked) trackSub.textContent = t("blockedSub");
+      else trackSub.textContent = t("defaultSub");
+      quickAudioVal.textContent = isPlayingNow ? t("playing") : "Loki OST";
+    };
+
+    const syncStatusUI = () => {
+      statusBadge.className = `status is-${currentStatus}`;
+      statusText.textContent = t(currentStatus);
+    };
+
+    const syncServerUI = () => {
+      serverLine.textContent = Number.isInteger(serverOnlineCount)
+        ? t("discordServerOnline", serverOnlineCount)
+        : t("discordServer");
+    };
+
+    const syncDateLine = (now = new Date()) => {
+      const locale = lang === "ar" ? "ar-MA-u-nu-latn" : "en-GB";
+      dateLine.textContent = now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    };
+
+    const syncRetroLabel = () => {
+      const on = document.documentElement.classList.contains("is-retro");
+      retroBtn.setAttribute("aria-pressed", String(on));
+      retroBtn.textContent = on ? t("normal") : t("retro");
+    };
+
+    const applyLanguage = (next) => {
+      lang = next;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = lang === "ar" ? "English" : "العربية";
+      langBtn.lang = lang === "ar" ? "en" : "ar";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      const q = CONFIG.quotes[quoteIdx % CONFIG.quotes.length];
+      quoteText.textContent = t(q.key);
+      quoteSrc.textContent = q.src;
+
+      syncStatusUI();
+      syncServerUI();
+      syncTrackSub();
+      syncRetroLabel();
+      syncDateLine();
+      updateClock();
+    };
+
     // Drift-free second-aligned local timeline clock
     let shownDay = 0;
     let shownYear = new Date().getFullYear();
@@ -1935,19 +2252,19 @@
       clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       if (shownDay !== now.getDate()) {
         shownDay = now.getDate();
-        dateLine.textContent = now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+        syncDateLine(now);
       }
-      let label = "Timeline · Local";
+      let label = t("timelineLocal");
       if (now.getMonth() === 11 && now.getDate() === 31) {
         const left = Math.ceil((new Date(year + 1, 0, 1) - now) / 1000);
-        label = `${year + 1} in ${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`;
+        label = t("countdown", year + 1, `${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`);
       } else if (now.getMonth() === 0 && now.getDate() === 1) {
-        label = `Happy New Year ${year}`;
+        label = t("happyNewYear", year);
       }
       if (timelineLabel.textContent !== label) timelineLabel.textContent = label;
       if (year !== shownYear) {
         shownYear = year;
-        showToast(`Happy New Year ${year}!`);
+        showToast(t("happyNewYear", year, "!"));
         burst();
       }
       clearTimeout(clockTimer);
@@ -1970,7 +2287,9 @@
       const r = emblem.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
-      const colors = ["#8ec5ff", "#ff9c82", "#f5c97a", "#98e6c6"];
+      const colors = document.documentElement.classList.contains("is-retro")
+        ? ["#ffe09e", "#ffc46b", "#ff9a3c", "#ffd166"]
+        : ["#8ec5ff", "#ff9c82", "#f5c97a", "#98e6c6"];
       const count = 34;
       for (let i = 0; i < count; i++) {
         const dot = document.createElement("span");
@@ -2020,7 +2339,6 @@
     };
 
     // Rotating quote bar
-    let quoteIdx = 0;
     let quoteTimer = null;
     let quoteFadeTimer = null;
     const showQuote = (idx) => {
@@ -2028,7 +2346,7 @@
       clearTimeout(quoteFadeTimer);
       quoteText.classList.add("is-fading");
       quoteFadeTimer = setTimeout(() => {
-        quoteText.textContent = q.text;
+        quoteText.textContent = t(q.key);
         quoteSrc.textContent = q.src;
         quoteText.classList.remove("is-fading");
       }, 240);
@@ -2080,17 +2398,16 @@
       }
     };
 
-    // rAF-synced smooth volume fading (replaces 20ms setInterval)
     const fadeVolume = (to, onDone) => {
       stopFade();
       const start = audio.volume;
       const startTime = performance.now();
       const duration = 300;
       const step = (now) => {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const p = Math.min(1, (now - startTime) / duration);
+        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         audio.volume = Math.max(0, Math.min(1, start + (to - start) * eased));
-        if (t < 1) {
+        if (p < 1) {
           fadeRaf = requestAnimationFrame(step);
         } else {
           fadeRaf = null;
@@ -2103,14 +2420,14 @@
     let lastShownSec = -1;
     const syncProgress = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        const t = audio.currentTime;
-        const pct = (t / audio.duration) * 100;
+        const cur = audio.currentTime;
+        const pct = (cur / audio.duration) * 100;
         progress.value = pct;
         setRangeFill(progress, pct);
-        const whole = Math.floor(t);
+        const whole = Math.floor(cur);
         if (whole !== lastShownSec) {
           lastShownSec = whole;
-          curTime.textContent = fmt(t);
+          curTime.textContent = fmt(cur);
         }
       }
     };
@@ -2138,15 +2455,14 @@
     };
 
     const setPlayingUI = (playing) => {
+      isPlayingNow = playing;
       player.classList.toggle("is-playing", playing);
       cardWrap.classList.toggle("is-playing", playing);
       playBtn.setAttribute("aria-label", playing ? "Pause soundtrack" : "Play soundtrack");
       playIcon.innerHTML = playing
         ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
         : '<path d="M8 5v14l11-7z"/>';
-      quickAudioVal.textContent = playing ? "Playing" : "Loki OST";
-      if (audioFailed) trackSub.textContent = "Audio unavailable";
-      else trackSub.textContent = playing ? "Now playing · Loki OST" : (autoplayBlocked ? blockedSub : defaultSub);
+      syncTrackSub();
       if (playing) startProgressLoop();
       else stopProgressLoop();
       document.title = playing ? "♪ skeptiq" : "skeptiq";
@@ -2156,10 +2472,11 @@
     let backupState = "";
 
     const giveUp = () => {
+      audioLoading = false;
       audioFailed = true;
       wantPlaying = false;
       setPlayingUI(false);
-      showToast("Could not load the soundtrack", true);
+      showToast(t("audioErrorToast"), true);
     };
 
     const onAudioError = () => {
@@ -2172,16 +2489,18 @@
       setPlayingUI(false);
       if (backupState === "used") return giveUp();
       backupState = "loading";
+      audioLoading = true;
       playWhenReady = resume;
-      trackSub.textContent = "Loading soundtrack…";
+      syncTrackSub();
       const script = document.createElement("script");
       script.src = "song.js";
       script.onerror = () => { backupState = "used"; giveUp(); };
       script.onload = () => {
         backupState = "used";
+        audioLoading = false;
         if (audioSource) audioSource.remove();
         audio.src = window.backupSong;
-        trackSub.textContent = defaultSub;
+        syncTrackSub();
         if (playWhenReady) {
           playWhenReady = false;
           startAudio().then((ok) => { if (ok) removeUnlock(); });
@@ -2321,7 +2640,7 @@
       loopBtn.classList.toggle("is-active", audio.loop);
       loopBtn.setAttribute("aria-pressed", String(audio.loop));
       prefs.set("skeptiq.loop", audio.loop ? "1" : "0");
-      showToast(audio.loop ? "Loop enabled" : "Loop disabled");
+      showToast(t(audio.loop ? "loopOn" : "loopOff"));
     });
 
     progress.addEventListener("input", () => {
@@ -2376,23 +2695,23 @@
       const value = btn.dataset.copy;
       const name = btn.dataset.name;
       const label = btn.querySelector(".copy-state");
-      label.dataset.idle = label.dataset.idle || label.textContent;
+      const idleKey = label.dataset.idleKey || "copy";
       const ok = await copyText(value);
       clearTimeout(wrap.resetTimer);
       if (ok) {
         wrap.classList.remove("copy-failed");
         wrap.classList.add("copied");
-        label.innerHTML = `${checkIconSvg}<span>copied</span>`;
-        showToast(btn.tagName === "A" ? "Invite copied · opening Discord" : `${name} copied · ${value}`);
+        label.innerHTML = `${checkIconSvg}<span>${t("copied")}</span>`;
+        showToast(btn.tagName === "A" ? t("inviteCopied") : t("copiedValue", name, value));
       } else {
         wrap.classList.remove("copied");
         wrap.classList.add("copy-failed");
-        label.textContent = "failed";
-        showToast(`Could not copy ${name}`, true);
+        label.textContent = t("failed");
+        showToast(t("copyFailed", name), true);
       }
       wrap.resetTimer = setTimeout(() => {
         wrap.classList.remove("copied", "copy-failed");
-        label.textContent = label.dataset.idle;
+        label.textContent = t(idleKey);
       }, 1600);
     });
 
@@ -2401,18 +2720,18 @@
       const ok = await copyText(window.location.href);
       clearTimeout(shareBtn.resetTimer);
       if (ok) {
-        shareLabel.textContent = "Copied!";
-        showToast("Page link copied");
+        shareLabel.textContent = t("copiedBang");
+        showToast(t("linkCopied"));
       } else {
-        shareLabel.textContent = "Failed";
-        showToast("Could not copy page link", true);
+        shareLabel.textContent = t("failedCap");
+        showToast(t("linkFailed"), true);
       }
       shareBtn.resetTimer = setTimeout(() => {
-        shareLabel.textContent = "Copy link";
+        shareLabel.textContent = t("copyLink");
       }, 1600);
     });
 
-    // ==================== Frame-rate Independent 3D Tilt + Sprite-Cached 120fps Motes ====================
+    // ==================== Frame-rate Independent 3D Tilt + Sprite-Cached Motes ====================
     if (!prefersReduced) {
       let rx = 0, ry = 0, trx = 0, try_ = 0;
       let gx = 380, gy = 240, tgx = 380, tgy = 240;
@@ -2482,20 +2801,20 @@
 
       window.addEventListener("resize", () => { cardRect = null; }, { passive: true });
 
-      // Pre-rendered luminous bokeh sprites for ultra-smooth 60–120fps rendering
+      // Pre-rendered luminous bokeh sprites
       const canvas = $("motes");
       const ctx = canvas.getContext("2d", { alpha: true });
       const palette = ["142, 197, 255", "255, 156, 130", "245, 201, 122", "152, 230, 198"];
       const sprites = palette.map((rgb) => {
-        const size = 40;
+        const size = 36;
         const off = document.createElement("canvas");
         off.width = size;
         off.height = size;
         const octx = off.getContext("2d");
         const grad = octx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-        grad.addColorStop(0, `rgba(${rgb}, 0.95)`);
-        grad.addColorStop(0.28, `rgba(${rgb}, 0.45)`);
-        grad.addColorStop(0.65, `rgba(${rgb}, 0.08)`);
+        grad.addColorStop(0, `rgba(${rgb}, 0.9)`);
+        grad.addColorStop(0.28, `rgba(${rgb}, 0.4)`);
+        grad.addColorStop(0.65, `rgba(${rgb}, 0.07)`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         octx.fillStyle = grad;
         octx.fillRect(0, 0, size, size);
@@ -2506,9 +2825,9 @@
       let px = 0, py = 0, tpx = 0, tpy = 0;
 
       document.addEventListener("pointermove", (e) => {
-        if (!finePointer.matches) return;
-        tpx = (e.clientX / w - 0.5) * -26;
-        tpy = (e.clientY / h - 0.5) * -26;
+        if (!finePointer.matches || !w || !h) return;
+        tpx = (e.clientX / w - 0.5) * -22;
+        tpy = (e.clientY / h - 0.5) * -22;
       }, { passive: true });
 
       const initMotes = () => {
@@ -2520,16 +2839,16 @@
         canvas.style.width = `${w}px`;
         canvas.style.height = `${h}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.min(48, Math.max(18, Math.floor((w * h) / 26000)));
+        const count = Math.min(40, Math.max(16, Math.floor((w * h) / 30000)));
         motes = Array.from({ length: count }, () => {
           const depth = Math.random() * 0.78 + 0.22;
           return {
             x: Math.random() * w,
             y: Math.random() * h,
-            size: 6 + depth * 18,
-            vy: -(6 + depth * 18),
-            vx: (Math.random() - 0.5) * 9,
-            baseA: 0.14 + depth * 0.38,
+            size: 5 + depth * 15,
+            vy: -(6 + depth * 16),
+            vx: (Math.random() - 0.5) * 8,
+            baseA: 0.14 + depth * 0.34,
             phase: Math.random() * Math.PI * 2,
             freq: 0.6 + Math.random() * 1.1,
             d: depth,
@@ -2542,7 +2861,7 @@
         motesRaf = requestAnimationFrame(drawMotes);
         const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
         lastTime = now;
-        const t = now * 0.001;
+        const sec = now * 0.001;
         const pk = 1 - Math.exp(-5 * dt);
         px += (tpx - px) * pk;
         py += (tpy - py) * pk;
@@ -2550,13 +2869,13 @@
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < motes.length; i++) {
           const m = motes[i];
-          m.x += (m.vx + Math.sin(t * 0.45 + m.phase) * 3.2) * dt;
+          m.x += (m.vx + Math.sin(sec * 0.45 + m.phase) * 3) * dt;
           m.y += m.vy * dt;
           if (m.y < -30) { m.y = h + 30; m.x = Math.random() * w; }
           if (m.x < -30) m.x = w + 30;
           if (m.x > w + 30) m.x = -30;
 
-          const twinkle = 0.72 + 0.28 * Math.sin(t * m.freq + m.phase);
+          const twinkle = 0.72 + 0.28 * Math.sin(sec * m.freq + m.phase);
           ctx.globalAlpha = m.baseA * twinkle;
           const half = m.size * 0.5;
           ctx.drawImage(m.sprite, m.x + px * m.d - half, m.y + py * m.d - half, m.size, m.size);
@@ -2619,17 +2938,23 @@
       setTimeout(killIntro, 2150);
     }
 
-    // Retro amber theme
+    // Retro amber theme toggle
     const setRetro = (on) => {
       document.documentElement.classList.toggle("is-retro", on);
-      retroBtn.setAttribute("aria-pressed", String(on));
-      retroBtn.textContent = on ? "Normal" : "Retro";
+      syncRetroLabel();
     };
     setRetro(prefs.get("skeptiq.retro") === "1");
     retroBtn.addEventListener("click", () => {
       const on = !document.documentElement.classList.contains("is-retro");
       setRetro(on);
       prefs.set("skeptiq.retro", on ? "1" : "0");
+    });
+
+    // Language toggle
+    langBtn.addEventListener("click", () => {
+      const next = lang === "ar" ? "en" : "ar";
+      prefs.set("skeptiq.lang", next);
+      applyLanguage(next);
     });
 
     // Live data: fails quietly and preserves current state
@@ -2663,105 +2988,29 @@
       const json = await getJSON("https://api.lanyard.rest/v1/users/1464991389455487087");
       updateAvatar(json?.data?.discord_user);
       const state = json?.data?.discord_status;
-      const names = { online: "online", idle: "idle", dnd: "do not disturb", offline: "offline" };
-      if (!names[state]) return;
-      statusEl.className = `status is-${state}`;
-      statusEl.lastChild.textContent = names[state];
+      if (state && ["online", "idle", "dnd", "offline"].includes(state)) {
+        currentStatus = state;
+        syncStatusUI();
+      }
     };
 
     const updateServer = async () => {
       const json = await getJSON("https://discord.com/api/v10/invites/S2TQCxz3WW?with_counts=true");
       const online = json?.approximate_presence_count;
-      if (Number.isInteger(online)) serverLine.textContent = `Discord server · ${online} online`;
+      if (Number.isInteger(online)) {
+        serverOnlineCount = online;
+        syncServerUI();
+      }
     };
 
-    updateClock();
+    applyLanguage(lang);
     if (new Date().getMonth() === 0 && new Date().getDate() === 1) setTimeout(burst, 2250);
     updateStatus();
     updateServer();
     setInterval(() => { if (!document.hidden) updateStatus(); }, 30000);
     setInterval(() => { if (!document.hidden) updateServer(); }, 120000);
 
-    // ---- Arabic / English ----
-    const AR = {
-      "online": "متصل", "idle": "خامل", "do not disturb": "عدم الإزعاج", "offline": "غير متصل",
-      "Lurking · Active": "أراقب بصمت · نشط", "Timeline · Local": "التوقيت المحلي",
-      "Discord": "ديسكورد", "Lurking": "مراقب صامت", "About": "نبذة عني", "Soundtrack": "الموسيقى", "Find me": "تجدني هنا",
-      "Just someone wasting time on Discord. Big fan of the TVA and Invincible. Usually just lurking, chatting, or hanging around servers whenever I’m online, instead of doing anything productive.":
-        "مجرد شخص يضيّع وقته على ديسكورد، ومن أشد المعجبين بـ TVA و Invincible. غالباً أراقب بصمت أو أدردش أو أتجول في السيرفرات كلما كنت متصلاً، بدل أن أفعل أي شيء مفيد.",
-      "Vibe": "المزاج", "Favorites": "المفضلة", "Playing": "يعمل الآن",
-      "“For all time. Always.”": "«في كل زمان. دائماً.»", "“Think, Mark!”": "«فكّر يا مارك!»", "“Usually just hanging around servers.”": "«غالباً أتجول في السيرفرات.»",
-      "Natalie Holt · Loki OST": "ناتالي هولت · موسيقى Loki", "Now playing · Loki OST": "يعمل الآن · موسيقى Loki", "Click play · Loki OST": "اضغط تشغيل · موسيقى Loki",
-      "Loading soundtrack…": "جارٍ تحميل الموسيقى…", "Audio unavailable": "الصوت غير متاح", "Could not load the soundtrack": "تعذر تحميل الموسيقى",
-      "loop": "تكرار", "play": "تشغيل", "mute": "كتم", "seek": "تقديم",
-      "Insta": "إنستغرام", "copy": "نسخ", "copied": "تم النسخ", "failed": "فشل", "join ↗": "انضم ↗",
-      "Discord server": "سيرفر ديسكورد", "Copy link": "نسخ الرابط", "Copied!": "تم النسخ!", "Failed": "فشل",
-      "Retro": "كلاسيكي", "Normal": "عادي", "Prune": "تقليم",
-      "Loop enabled": "تم تشغيل التكرار", "Loop disabled": "تم إيقاف التكرار", "Page link copied": "تم نسخ رابط الصفحة",
-      "Could not copy page link": "تعذر نسخ الرابط", "Invite copied · opening Discord": "تم نسخ الدعوة · جارٍ فتح ديسكورد",
-      "Timeline pruned": "تم تقليم الخط الزمني", "Timeline restored": "تمت استعادة الخط الزمني",
-    };
-    const EN = Object.fromEntries(Object.entries(AR).map(([en, ar]) => [ar, en]));
-    const PATTERNS = [
-      [/^Discord server · (\d+) online$/, (m) => `سيرفر ديسكورد · ${m[1]} متصل`, /^سيرفر ديسكورد · (\d+) متصل$/, (m) => `Discord server · ${m[1]} online`],
-      [/^(\d{4}) in ([\d:]+)$/, (m) => `باقي على ${m[1]}: ${m[2]}`, /^باقي على (\d{4}): ([\d:]+)$/, (m) => `${m[1]} in ${m[2]}`],
-      [/^Happy New Year (\d{4})(!?)$/, (m) => `سنة ${m[1]} سعيدة${m[2]}`, /^سنة (\d{4}) سعيدة(!?)$/, (m) => `Happy New Year ${m[1]}${m[2]}`],
-      [/^(\S+) copied · (.+)$/, (m) => `تم النسخ · ${m[2]}`, null, null],
-    ];
-    const DATE_EN = /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),? \d{1,2} [A-Z][a-z]+ \d{4}$/;
-    const dateText = (locale) => new Date().toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-    let lang = "en";
-    let translating = false;
-
-    const translateNode = (node) => {
-      const text = node.nodeValue.replace(/\s+/g, " ").trim();
-      if (!text) return;
-      let out;
-      if (lang === "ar") {
-        out = AR[text];
-        if (!out && DATE_EN.test(text)) out = dateText("ar-MA-u-nu-latn");
-        if (!out) for (const [re, to] of PATTERNS) { const m = text.match(re); if (m) { out = to(m); break; } }
-      } else {
-        out = EN[text];
-        if (!out && node.parentElement?.id === "dateLine") out = /[\u0600-\u06FF]/.test(text) ? dateText("en-GB") : undefined;
-        if (!out) for (const [, , re, back] of PATTERNS) { const m = re && text.match(re); if (m) { out = back(m); break; } }
-      }
-      if (out && out !== text) node.nodeValue = out;
-    };
-
-    const translateTree = (root) => {
-      if (root.nodeType === 3) return translateNode(root);
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) translateNode(walker.currentNode);
-    };
-
-    new MutationObserver((records) => {
-      if (translating) return;
-      translating = true;
-      for (const r of records) {
-        if (r.type === "characterData") translateNode(r.target);
-        else r.addedNodes.forEach(translateTree);
-      }
-      translating = false;
-    }).observe(document.body, { subtree: true, childList: true, characterData: true });
-
-    const setLang = (next) => {
-      lang = next;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      langBtn.textContent = lang === "ar" ? "English" : "العربية";
-      langBtn.lang = lang === "ar" ? "en" : "ar";
-      translating = true;
-      translateTree(document.body);
-      translating = false;
-    };
-    langBtn.addEventListener("click", () => {
-      setLang(lang === "ar" ? "en" : "ar");
-      prefs.set("skeptiq.lang", lang);
-    });
-    if (prefs.get("skeptiq.lang") === "ar") setLang("ar");
-
-    // ---- Cinematic TVA Prune Effect (pre-rendered ember sprites + braided sacred timeline) ----
+    // ---- Cinematic TVA Prune Effect ----
     const emberPalette = ["#f5c97a", "#ffb668", "#ff9c82", "#8ec5ff"];
     const emberSprites = emberPalette.map((hex) => {
       const size = 20;
@@ -2783,7 +3032,7 @@
     pruneBtn.addEventListener("click", () => {
       if (pruning) return;
       if (prefersReduced) {
-        showToast("Timeline restored");
+        showToast(t("restored"));
         return;
       }
       pruning = true;
@@ -2800,7 +3049,7 @@
       const top = Math.max(box.top, 0);
       const bottom = Math.min(box.bottom, H);
       const midY = (top + bottom) * 0.5;
-      const count = W < 720 ? 520 : 1050;
+      const count = W < 720 ? 480 : 960;
       const dust = Array.from({ length: count }, () => {
         const x = box.left + Math.random() * box.width;
         const y = top + Math.random() * (bottom - top);
@@ -2819,71 +3068,66 @@
       });
 
       cardWrap.classList.add("is-pruned");
-      showToast("Timeline pruned");
+      showToast(t("pruned"));
       const start = performance.now();
-      const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOutExpo = (v) => (v >= 1 ? 1 : 1 - Math.pow(2, -10 * v));
+      const easeInOutCubic = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
       let restored = false;
 
       const frame = (now) => {
-        const t = (now - start) / 1000;
+        const sec = (now - start) / 1000;
         g.clearRect(0, 0, W, H);
 
-        // 0..1.35s scatter outward with organic swirl, 1.45..2.8s braid back in
-        const back = t > 1.45 ? easeInOutCubic(Math.min(1, (t - 1.45) / 1.3)) : 0;
+        const back = sec > 1.45 ? easeInOutCubic(Math.min(1, (sec - 1.45) / 1.3)) : 0;
         g.globalCompositeOperation = "lighter";
 
         for (let i = 0; i < dust.length; i++) {
           const d = dust[i];
-          const out = easeOutExpo(Math.max(0, Math.min(1, (t - d.wait) / 0.95)));
+          const out = easeOutExpo(Math.max(0, Math.min(1, (sec - d.wait) / 0.95)));
           const k = out * (1 - back);
-          const alpha = t > 2.75 ? Math.max(0, 1 - (t - 2.75) / 0.42) : Math.min(0.95, 0.25 + k * 0.85);
+          const alpha = sec > 2.75 ? Math.max(0, 1 - (sec - 2.75) / 0.42) : Math.min(0.95, 0.25 + k * 0.85);
           if (alpha <= 0.01) continue;
-          const ox = d.x + d.dx * k + Math.sin(t * 3.8 + d.swirl) * 14 * k;
-          const oy = d.y + d.dy * k + Math.cos(t * 3.1 + d.swirl) * 12 * k;
+          const ox = d.x + d.dx * k + Math.sin(sec * 3.8 + d.swirl) * 14 * k;
+          const oy = d.y + d.dy * k + Math.cos(sec * 3.1 + d.swirl) * 12 * k;
           const half = d.size * 0.5;
           g.globalAlpha = alpha;
           g.drawImage(d.sprite, ox - half, oy - half, d.size, d.size);
         }
 
-        // Braided Sacred Timeline sweeps across to restore the card (double-stroke glow, zero shadowBlur lag)
-        if (t > 1.4) {
-          const p = Math.min(1, (t - 1.4) / 0.95);
-          const fade = Math.max(0, Math.min(1, (3.15 - t) / 0.52));
+        if (sec > 1.4) {
+          const p = Math.min(1, (sec - 1.4) / 0.95);
+          const fade = Math.max(0, Math.min(1, (3.15 - sec) / 0.52));
           const endX = W * easeOutExpo(p);
           g.lineCap = "round";
 
-          // Outer amber glow strand
           g.globalAlpha = fade * 0.28;
           g.strokeStyle = "#f5c97a";
           g.lineWidth = 10;
           g.beginPath();
           for (let x = 0; x <= endX; x += 14) {
-            const y = midY + Math.sin(x / 88 + t * 4.8) * 10;
+            const y = midY + Math.sin(x / 88 + sec * 4.8) * 10;
             if (x === 0) g.moveTo(x, y);
             else g.lineTo(x, y);
           }
           g.stroke();
 
-          // Secondary subtle blue-coral braid strand
           g.globalAlpha = fade * 0.42;
           g.strokeStyle = "#8ec5ff";
           g.lineWidth = 1.6;
           g.beginPath();
           for (let x = 0; x <= endX; x += 14) {
-            const y = midY + Math.sin(x / 72 - t * 4.2 + 1.8) * 15;
+            const y = midY + Math.sin(x / 72 - sec * 4.2 + 1.8) * 15;
             if (x === 0) g.moveTo(x, y);
             else g.lineTo(x, y);
           }
           g.stroke();
 
-          // Crisp core golden strand
           g.globalAlpha = fade * 0.92;
           g.strokeStyle = "#fff1c9";
           g.lineWidth = 2.2;
           g.beginPath();
           for (let x = 0; x <= endX; x += 14) {
-            const y = midY + Math.sin(x / 88 + t * 4.8) * 10;
+            const y = midY + Math.sin(x / 88 + sec * 4.8) * 10;
             if (x === 0) g.moveTo(x, y);
             else g.lineTo(x, y);
           }
@@ -2893,12 +3137,12 @@
         g.globalCompositeOperation = "source-over";
         g.globalAlpha = 1;
 
-        if (!restored && t > 2.55) {
+        if (!restored && sec > 2.55) {
           restored = true;
           cardWrap.classList.remove("is-pruned");
-          showToast("Timeline restored");
+          showToast(t("restored"));
         }
-        if (t < 3.25) requestAnimationFrame(frame);
+        if (sec < 3.25) requestAnimationFrame(frame);
         else {
           g.clearRect(0, 0, W, H);
           pruneLayer.style.display = "none";
