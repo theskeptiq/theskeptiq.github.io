@@ -70,6 +70,27 @@
       --side-bg-b: rgba(11, 6, 3, 0.78);
     }
 
+    /* High-contrast Invincible theme (midnight cobalt, electric blue & comic yellow) */
+    .is-invincible {
+      --bg-dark: #060a14;
+      --accent-blue: #38a3ff;
+      --accent-coral: #ffd52e;
+      --accent-gold: #ffe05c;
+      --accent-mint: #5ec2ff;
+      --glass-border: rgba(255, 213, 46, 0.28);
+      --glass-border-hover: rgba(56, 163, 255, 0.56);
+      --glass-highlight: rgba(255, 224, 92, 0.36);
+      --text-main: #f4f8ff;
+      --text-muted: rgba(226, 237, 255, 0.92);
+      --text-dim: rgba(188, 210, 245, 0.84);
+      --card-bg-a: rgba(56, 163, 255, 0.08);
+      --card-bg-b: rgba(9, 17, 36, 0.84);
+      --card-bg-c: rgba(5, 10, 22, 0.92);
+      --side-bg-a: rgba(7, 15, 34, 0.68);
+      --side-bg-b: rgba(4, 9, 20, 0.78);
+    }
+
+
     html {
       color-scheme: dark;
     }
@@ -169,6 +190,21 @@
       background: radial-gradient(circle, rgba(255, 132, 38, 0.3) 0%, transparent 66%);
     }
 
+    .is-invincible .aurora-orb {
+      opacity: 0.28;
+      filter: blur(46px);
+    }
+
+    .is-invincible .orb-1,
+    .is-invincible .orb-3 {
+      background: radial-gradient(circle, rgba(37, 137, 255, 0.44) 0%, transparent 66%);
+    }
+
+    .is-invincible .orb-2,
+    .is-invincible .orb-4 {
+      background: radial-gradient(circle, rgba(255, 213, 46, 0.32) 0%, transparent 66%);
+    }
+
     @keyframes orbDriftA {
       from { transform: translate3d(-3%, -2%, 0); }
       to { transform: translate3d(6%, 5%, 0); }
@@ -204,6 +240,10 @@
       filter: sepia(0.75) saturate(1.15) contrast(1.06) brightness(0.62);
     }
 
+    .is-invincible .bg-wave {
+      filter: saturate(1.22) contrast(1.08) brightness(0.54) hue-rotate(-6deg);
+    }
+
     @keyframes waveDrift {
       from { transform: translate3d(-6px, -4px, 0); }
       to { transform: translate3d(6px, 4px, 0); }
@@ -224,6 +264,15 @@
       background:
         radial-gradient(circle at 50% 48%, transparent 22%, rgba(12, 6, 2, 0.82) 100%),
         radial-gradient(ellipse at 50% 10%, rgba(255, 168, 52, 0.08), transparent 50%);
+    }
+
+    .is-invincible .bg-vignette {
+      background:
+        radial-gradient(circle at 50% 48%, transparent 24%, rgba(4, 9, 22, 0.84) 100%),
+        radial-gradient(ellipse at 18% 12%, rgba(56, 163, 255, 0.14), transparent 48%),
+        radial-gradient(ellipse at 86% 86%, rgba(255, 213, 46, 0.1), transparent 46%),
+        radial-gradient(rgba(255, 213, 46, 0.06) 1px, transparent 1px);
+      background-size: auto, auto, auto, 18px 18px;
     }
 
     .bg-grain {
@@ -280,6 +329,10 @@
 
     .is-retro .card-halo {
       background: linear-gradient(125deg, rgba(255, 196, 107, 0.32), rgba(255, 146, 48, 0.26));
+    }
+
+    .is-invincible .card-halo {
+      background: linear-gradient(125deg, rgba(56, 163, 255, 0.42), rgba(255, 213, 46, 0.34));
     }
 
     .card-wrap.is-playing .card-halo {
@@ -371,6 +424,17 @@
       );
     }
 
+    .is-invincible .card::before {
+      background: linear-gradient(
+        132deg,
+        rgba(56, 163, 255, 0.12) 0%,
+        rgba(255, 213, 46, 0.04) 22%,
+        transparent 44%,
+        transparent 68%,
+        rgba(255, 213, 46, 0.08) 100%
+      );
+    }
+
     /* GPU-composited cursor glare layer */
     .card-glare {
       position: absolute;
@@ -438,6 +502,10 @@
       border-right-color: rgba(255, 196, 107, 0.16);
     }
 
+    .is-invincible .side {
+      border-right-color: rgba(255, 213, 46, 0.18);
+    }
+
     .identity {
       display: flex;
       flex-direction: column;
@@ -467,6 +535,10 @@
 
     .is-retro .emblem-ring {
       border-color: rgba(255, 196, 107, 0.34);
+    }
+
+    .is-invincible .emblem-ring {
+      border-color: rgba(255, 213, 46, 0.44);
     }
 
     .emblem-ring::after {
@@ -516,6 +588,11 @@
       border-color: rgba(255, 214, 138, 0.5);
     }
 
+    .is-invincible .emblem {
+      background: linear-gradient(140deg, rgba(37, 137, 255, 0.45), rgba(255, 213, 46, 0.34));
+      border-color: rgba(255, 224, 92, 0.62);
+    }
+
     .emblem::before {
       content: "";
       position: absolute;
@@ -560,6 +637,14 @@
 
     .is-retro h1 {
       background: linear-gradient(100deg, #fff6e0 8%, #ffd07a 46%, #ff9e42 94%);
+      background-size: 220% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .is-invincible h1 {
+      background: linear-gradient(100deg, #ffffff 6%, #4cb0ff 44%, #ffd52e 92%);
       background-size: 220% 100%;
       background-clip: text;
       -webkit-background-clip: text;
@@ -617,6 +702,12 @@
       background: rgba(255, 184, 77, 0.12);
     }
 
+    .is-invincible .status {
+      color: #e8f4ff;
+      border-color: rgba(56, 163, 255, 0.48);
+      background: rgba(56, 163, 255, 0.14);
+    }
+
     .meta-line {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.75rem;
@@ -669,6 +760,167 @@
       color: var(--text-dim);
     }
 
+    .timeline-compare {
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .is-retro .timeline-compare { border-top-color: rgba(255, 196, 107, 0.18); }
+    .is-invincible .timeline-compare { border-top-color: rgba(255, 213, 46, 0.22); }
+
+    .timeline-compare-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+
+    .timeline-owner-label {
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-owner-clock {
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .timeline-diff {
+      font-size: 0.69rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* Live Discord Custom Status & Activity box */
+    .presence-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .presence-box[hidden] { display: none; }
+
+    .presence-custom {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .presence-custom[hidden] { display: none; }
+
+    .presence-emoji-img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .presence-emoji {
+      font-size: 0.88rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .presence-activity {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(142, 197, 255, 0.22);
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .presence-activity[hidden] { display: none; }
+    .is-retro .presence-activity {
+      background: rgba(255, 184, 77, 0.06);
+      border-color: rgba(255, 196, 107, 0.28);
+    }
+    .is-invincible .presence-activity {
+      background: rgba(56, 163, 255, 0.08);
+      border-color: rgba(255, 213, 46, 0.34);
+    }
+
+    .presence-art {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .presence-art[hidden] { display: none; }
+
+    .presence-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .presence-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .is-invincible .presence-kicker { color: var(--accent-gold); }
+
+    .presence-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .presence-detail {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .presence-detail[hidden] { display: none; }
+
     .spark {
       position: fixed;
       width: 6px;
@@ -702,6 +954,12 @@
       color: #fff0d1;
       border-color: rgba(255, 196, 107, 0.24);
       background: rgba(255, 180, 68, 0.08);
+    }
+
+    .is-invincible .tag {
+      color: #e8f4ff;
+      border-color: rgba(56, 163, 255, 0.34);
+      background: rgba(56, 163, 255, 0.1);
     }
 
     .tag:hover {
@@ -805,6 +1063,11 @@
       border-color: rgba(255, 196, 107, 0.2);
     }
 
+    .is-invincible .detail-pill {
+      background: rgba(56, 163, 255, 0.07);
+      border-color: rgba(255, 213, 46, 0.22);
+    }
+
     button.detail-pill {
       font-family: inherit;
       color: inherit;
@@ -866,6 +1129,11 @@
       border-color: rgba(255, 196, 107, 0.22);
     }
 
+    .is-invincible .quote-bar {
+      background: rgba(5, 11, 24, 0.62);
+      border-color: rgba(56, 163, 255, 0.28);
+    }
+
     .quote-bar:hover {
       border-color: rgba(142, 197, 255, 0.36);
       background: rgba(255, 255, 255, 0.06);
@@ -916,6 +1184,11 @@
       border-color: rgba(255, 196, 107, 0.22);
     }
 
+    .is-invincible .player {
+      background: linear-gradient(150deg, rgba(56, 163, 255, 0.08) 0%, rgba(5, 10, 22, 0.76) 100%);
+      border-color: rgba(56, 163, 255, 0.28);
+    }
+
     .player.is-playing {
       border-color: rgba(245, 201, 122, 0.48);
       box-shadow:
@@ -951,6 +1224,11 @@
     .is-retro .play-btn {
       background: linear-gradient(135deg, rgba(255, 196, 107, 0.38), rgba(255, 136, 38, 0.32));
       border-color: rgba(255, 218, 150, 0.54);
+    }
+
+    .is-invincible .play-btn {
+      background: linear-gradient(135deg, rgba(37, 137, 255, 0.5), rgba(255, 213, 46, 0.36));
+      border-color: rgba(255, 224, 92, 0.62);
     }
 
     .play-btn:hover {
@@ -1063,6 +1341,12 @@
     .is-retro .loop-btn.is-active {
       border-color: rgba(255, 196, 107, 0.46);
       background: rgba(255, 184, 77, 0.14);
+    }
+
+    .is-invincible .loop-btn.is-active {
+      color: var(--accent-gold);
+      border-color: rgba(255, 213, 46, 0.52);
+      background: rgba(255, 213, 46, 0.14);
     }
 
     .eq {
@@ -1237,6 +1521,10 @@
       border-top-color: rgba(255, 196, 107, 0.16);
     }
 
+    .is-invincible .contact {
+      border-top-color: rgba(255, 213, 46, 0.2);
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1258,6 +1546,11 @@
     .is-retro .contact-card {
       background: rgba(255, 184, 77, 0.06);
       border-color: rgba(255, 196, 107, 0.22);
+    }
+
+    .is-invincible .contact-card {
+      background: rgba(56, 163, 255, 0.07);
+      border-color: rgba(56, 163, 255, 0.26);
     }
 
     .contact-glow {
@@ -1444,6 +1737,10 @@
       border-top-color: rgba(255, 196, 107, 0.16);
     }
 
+    .is-invincible .card-foot {
+      border-top-color: rgba(255, 213, 46, 0.2);
+    }
+
     .kbd-hint {
       display: flex;
       align-items: center;
@@ -1484,6 +1781,11 @@
       border-color: rgba(255, 196, 107, 0.26);
     }
 
+    .is-invincible .share-btn {
+      background: rgba(56, 163, 255, 0.1);
+      border-color: rgba(255, 213, 46, 0.34);
+    }
+
     .share-btn:hover {
       background: rgba(152, 230, 198, 0.12);
       border-color: rgba(152, 230, 198, 0.44);
@@ -1494,6 +1796,11 @@
     .is-retro .share-btn:hover {
       background: rgba(255, 196, 107, 0.18);
       border-color: rgba(255, 218, 150, 0.56);
+    }
+
+    .is-invincible .share-btn:hover {
+      background: rgba(255, 213, 46, 0.18);
+      border-color: rgba(255, 224, 92, 0.64);
     }
 
     .share-btn:active { transform: translate3d(0, 0, 0) scale(0.96); }
@@ -1509,6 +1816,262 @@
     }
 
     .lang-btn { margin-inline-end: auto; }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .is-retro .theme-switcher {
+      background: rgba(255, 184, 77, 0.06);
+      border-color: rgba(255, 196, 107, 0.24);
+    }
+
+    .is-invincible .theme-switcher {
+      background: rgba(56, 163, 255, 0.07);
+      border-color: rgba(255, 213, 46, 0.28);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .theme-pill:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .theme-pill:active {
+      transform: scale(0.95);
+    }
+
+    .theme-pill.is-active {
+      color: var(--text-main);
+      background: rgba(142, 197, 255, 0.18);
+      border-color: rgba(142, 197, 255, 0.45);
+      box-shadow: 0 0 12px rgba(142, 197, 255, 0.16);
+    }
+
+    .theme-pill[data-theme="retro"].is-active {
+      color: #fff2d6;
+      background: rgba(255, 184, 77, 0.2);
+      border-color: rgba(255, 196, 107, 0.56);
+      box-shadow: 0 0 12px rgba(255, 184, 77, 0.2);
+    }
+
+    .theme-pill[data-theme="invincible"].is-active {
+      color: #eef6ff;
+      background: rgba(56, 163, 255, 0.22);
+      border-color: rgba(255, 213, 46, 0.62);
+      box-shadow: 0 0 12px rgba(255, 213, 46, 0.18);
+    }
+
+    .theme-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-dot.dot-normal {
+      background: linear-gradient(135deg, #8ec5ff, #98e6c6);
+    }
+
+    .theme-dot.dot-retro {
+      background: #ffb84d;
+    }
+
+    .theme-dot.dot-invincible {
+      background: linear-gradient(135deg, #38a3ff 50%, #ffd52e 50%);
+    }
+
+
+    /* ==================== TVA Branch Visits Counter ==================== */
+    .tva-visits {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 201, 122, 0.07);
+      border: 1px solid rgba(245, 201, 122, 0.24);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.69rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .is-invincible .tva-visits {
+      background: rgba(255, 213, 46, 0.09);
+      border-color: rgba(255, 213, 46, 0.34);
+    }
+
+    .tva-visits-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .tva-visits-num {
+      color: var(--text-main);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* ==================== Zen / Ambient Wallpaper Mode ==================== */
+    .is-zen .card-wrap {
+      opacity: 0;
+      filter: blur(10px);
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    .zen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px 20px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-out);
+      text-align: center;
+    }
+
+    .is-zen .zen-overlay {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .zen-exit {
+      position: fixed;
+      top: 22px;
+      inset-inline-end: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--text-main);
+      background: rgba(8, 13, 24, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-spring);
+    }
+
+    .zen-exit:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent-gold);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .zen-clock {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(3.4rem, 12vw, 7.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--text-main);
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.55), 0 0 40px rgba(142, 197, 255, 0.18);
+    }
+
+    .is-retro .zen-clock {
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 184, 77, 0.24);
+    }
+
+    .is-invincible .zen-clock {
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.65), 0 0 44px rgba(56, 163, 255, 0.28);
+    }
+
+    .zen-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .zen-player {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 9px;
+      border-radius: 999px;
+      background: rgba(8, 13, 24, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .zen-player:hover {
+      border-color: var(--accent-gold);
+      background: rgba(14, 22, 38, 0.68);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .zen-play-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(142, 197, 255, 0.38), rgba(245, 201, 122, 0.3));
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .zen-play-dot svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
 
     /* ==================== Toast ==================== */
     .toast {
@@ -1541,6 +2104,12 @@
       color: #fff2d6;
       background: rgba(20, 12, 5, 0.95);
       border-color: rgba(255, 196, 107, 0.52);
+    }
+
+    .is-invincible .toast {
+      color: #eef6ff;
+      background: rgba(6, 14, 30, 0.95);
+      border-color: rgba(255, 213, 46, 0.58);
     }
 
     .toast.show {
@@ -1657,6 +2226,8 @@
     }
     [dir="rtl"] .side { border-right: none; border-left: 1px solid rgba(255, 255, 255, 0.085); }
     .is-retro[dir="rtl"] .side { border-left-color: rgba(255, 196, 107, 0.16); }
+    .is-invincible[dir="rtl"] .side { border-left-color: rgba(255, 213, 46, 0.2); }
+    [dir="rtl"] .presence-activity { text-align: right; }
     [dir="rtl"] .detail-pill,
     [dir="rtl"] .quote-bar,
     [dir="rtl"] .contact-item { text-align: right; }
@@ -1688,6 +2259,7 @@
         gap: 16px;
       }
       .is-retro .side { border-bottom-color: rgba(255, 196, 107, 0.16); }
+      .is-invincible .side { border-bottom-color: rgba(255, 213, 46, 0.2); }
       [dir="rtl"] .side { border-left: none; }
       .timeline-box { max-width: 235px; }
       .main { padding: 24px 22px 22px; gap: 18px; }
@@ -1763,10 +2335,33 @@
           <h1>skeptiq</h1>
           <span class="status" id="statusBadge"><span class="status-dot"></span><span id="statusText">online</span></span>
           <div class="meta-line" data-i18n="meta">Lurking · Active</div>
+          <div class="presence-box" id="presenceBox" hidden>
+            <div class="presence-custom" id="presenceCustom" hidden></div>
+            <div class="presence-activity" id="presenceActivity" hidden>
+              <img class="presence-art" id="presenceArt" alt="" decoding="async" hidden />
+              <div class="presence-meta">
+                <span class="presence-kicker" id="presenceKicker"></span>
+                <span class="presence-name" id="presenceName"></span>
+                <span class="presence-detail" id="presenceDetail" hidden></span>
+              </div>
+            </div>
+          </div>
           <div class="timeline-box" title="Your local time">
             <span class="timeline-label" id="timelineLabel">Timeline · Local</span>
             <span class="timeline-clock" id="clock">--:--:--</span>
             <span class="timeline-date" id="dateLine"></span>
+            <div class="timeline-compare" id="timelineCompare">
+              <div class="timeline-compare-row">
+                <span class="timeline-owner-label" id="ownerTimeLabel">My time</span>
+                <span class="timeline-owner-clock" id="ownerClock">--:--</span>
+              </div>
+              <span class="timeline-diff" id="timeDiffLine"></span>
+            </div>
+          </div>
+          <div class="tva-visits" id="tvaVisits" title="Timeline visits">
+            <span class="tva-visits-dot" aria-hidden="true"></span>
+            <span data-i18n="visitsLabel">Visits</span>
+            <span class="tva-visits-num" id="visitsCount">0001</span>
           </div>
         </div>
         <div class="tags reveal d2" aria-label="Interests">
@@ -1916,8 +2511,13 @@
             <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> <span data-i18n="seek">seek</span></span>
           </div>
           <button class="share-btn lang-btn" id="langBtn" type="button" lang="ar">العربية</button>
+          <button class="share-btn" id="zenBtn" type="button" data-i18n="zenMode">Zen</button>
           <button class="share-btn" id="pruneBtn" type="button" data-i18n="prune">Prune</button>
-          <button class="share-btn retro-btn" id="retroBtn" type="button" aria-pressed="false">Retro</button>
+          <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Themes">
+            <button class="theme-pill" type="button" data-theme="normal" aria-pressed="true"><span class="theme-dot dot-normal" aria-hidden="true"></span><span data-i18n="normal">Default</span></button>
+            <button class="theme-pill" type="button" data-theme="retro" aria-pressed="false"><span class="theme-dot dot-retro" aria-hidden="true"></span><span data-i18n="retro">TVA Retro</span></button>
+            <button class="theme-pill" type="button" data-theme="invincible" aria-pressed="false"><span class="theme-dot dot-invincible" aria-hidden="true"></span><span data-i18n="invincible">Invincible</span></button>
+          </div>
           <button class="share-btn" id="shareBtn" type="button" aria-label="Copy page link">
             <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>
             <span id="shareLabel" data-i18n="copyLink">Copy link</span>
@@ -1930,6 +2530,18 @@
   <canvas class="prune-layer" id="pruneLayer" aria-hidden="true"></canvas>
   <div class="retro-screen" aria-hidden="true"></div>
 
+  <div class="zen-overlay" id="zenOverlay" aria-hidden="true">
+    <button class="zen-exit" id="zenExitBtn" type="button" data-i18n="exitZen">Exit Zen · Esc</button>
+    <div class="zen-clock" id="zenClock">--:--:--</div>
+    <div class="zen-date" id="zenDate"></div>
+    <button class="zen-player" id="zenPlayerBtn" type="button" aria-label="Play or pause soundtrack">
+      <span class="zen-play-dot" aria-hidden="true">
+        <svg id="zenPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span id="zenTrackLabel">TVA · Loki OST</span>
+    </button>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot" aria-hidden="true"></span>
     <span id="toastMsg"></span>
@@ -1938,6 +2550,14 @@
   <script>
     const CONFIG = {
       githubUsername: "",
+      ownerTimezone: "Africa/Casablanca",
+      // Optional private backend hooks (leave "" to stay local-only until you connect one)
+      // Example: a Cloudflare Worker returning { "count": 42 } on GET
+      visitsCountUrl: "",
+      // Example: a POST endpoint (Cloudflare Worker / Supabase) receiving session enter/leave stats
+      analyticsEndpoint: "",
+      // Optional: your GoatCounter site code (e.g. "theskeptiq") for a free private dashboard
+      goatCounterCode: "skeptiq", 
       quotes: [
         { key: "q1", src: "TVA" },
         { key: "q2", src: "Invincible" },
@@ -1989,8 +2609,24 @@
         copyLink: "Copy link",
         copiedBang: "Copied!",
         failedCap: "Failed",
-        retro: "Retro",
-        normal: "Normal",
+        retro: "TVA Retro",
+        normal: "Default",
+        invincible: "Invincible",
+        themeSwitched: (name) => `Theme · ${name}`,
+        myTime: "My time",
+        sameTime: "Same timezone as you",
+        timeAhead: (diff) => `${diff} ahead of you`,
+        timeBehind: (diff) => `${diff} behind you`,
+        actPlaying: "Playing",
+        actStreaming: "Streaming",
+        actListening: "Listening to",
+        actWatching: "Watching",
+        actCompeting: "Competing in",
+        visitsLabel: "TVA Visits",
+        zenMode: "Zen",
+        exitZen: "Exit Zen · Esc",
+        zenOn: "Ambient mode enabled",
+        zenOff: "Ambient mode closed",
         prune: "Prune",
         loopOn: "Loop enabled",
         loopOff: "Loop disabled",
@@ -2043,8 +2679,24 @@
         copyLink: "نسخ الرابط",
         copiedBang: "تم النسخ!",
         failedCap: "فشل",
-        retro: "كلاسيكي",
-        normal: "عادي",
+        retro: "TVA كلاسيكي",
+        normal: "الافتراضي",
+        invincible: "Invincible",
+        themeSwitched: (name) => `الثيم · ${name}`,
+        myTime: "وقتي",
+        sameTime: "نفس توقيتك",
+        timeAhead: (diff) => `أمامك بـ ${diff}`,
+        timeBehind: (diff) => `خلفك بـ ${diff}`,
+        actPlaying: "يلعب الآن",
+        actStreaming: "يبث الآن",
+        actListening: "يستمع إلى",
+        actWatching: "يشاهد",
+        actCompeting: "ينافس في",
+        visitsLabel: "زيارات TVA",
+        zenMode: "خلفية حية",
+        exitZen: "خروج · Esc",
+        zenOn: "تم تفعيل وضع الخلفية الحية",
+        zenOff: "تم إغلاق وضع الخلفية الحية",
         prune: "تقليم",
         loopOn: "تم تشغيل التكرار",
         loopOff: "تم إيقاف التكرار",
@@ -2081,6 +2733,16 @@
     const clockEl = $("clock");
     const timelineLabel = $("timelineLabel");
     const dateLine = $("dateLine");
+    const ownerTimeLabel = $("ownerTimeLabel");
+    const ownerClockEl = $("ownerClock");
+    const timeDiffLine = $("timeDiffLine");
+    const presenceBox = $("presenceBox");
+    const presenceCustom = $("presenceCustom");
+    const presenceActivity = $("presenceActivity");
+    const presenceArt = $("presenceArt");
+    const presenceKicker = $("presenceKicker");
+    const presenceName = $("presenceName");
+    const presenceDetail = $("presenceDetail");
     const quoteBar = $("quoteBar");
     const quoteText = $("quoteText");
     const quoteSrc = $("quoteSrc");
@@ -2092,10 +2754,19 @@
     const serverLine = $("serverLine");
     const emblem = document.querySelector(".emblem");
     const intro = $("intro");
-    const retroBtn = $("retroBtn");
+    const themeSwitcher = $("themeSwitcher");
+    const themeBtns = Array.from(themeSwitcher.querySelectorAll(".theme-pill"));
     const langBtn = $("langBtn");
     const pruneBtn = $("pruneBtn");
     const pruneLayer = $("pruneLayer");
+    const zenBtn = $("zenBtn");
+    const zenOverlay = $("zenOverlay");
+    const zenExitBtn = $("zenExitBtn");
+    const zenClockEl = $("zenClock");
+    const zenDateEl = $("zenDate");
+    const zenPlayerBtn = $("zenPlayerBtn");
+    const zenPlayIcon = $("zenPlayIcon");
+    const visitsCountEl = $("visitsCount");
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
@@ -2130,6 +2801,8 @@
     let wantPlaying = false;
     let playWhenReady = false;
     let currentStatus = "online";
+    let currentPresenceData = null;
+    let currentTheme = "normal";
     let serverOnlineCount = null;
     let isPlayingNow = false;
     let quoteIdx = 0;
@@ -2208,13 +2881,26 @@
 
     const syncDateLine = (now = new Date()) => {
       const locale = lang === "ar" ? "ar-MA-u-nu-latn" : "en-GB";
-      dateLine.textContent = now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      const formattedDate = now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      dateLine.textContent = formattedDate;
+      if (zenDateEl) zenDateEl.textContent = formattedDate;
     };
 
-    const syncRetroLabel = () => {
-      const on = document.documentElement.classList.contains("is-retro");
-      retroBtn.setAttribute("aria-pressed", String(on));
-      retroBtn.textContent = on ? t("normal") : t("retro");
+    const THEMES = ["normal", "retro", "invincible"];
+    const THEME_COLORS = {
+      normal: "#050911",
+      retro: "#0d0804",
+      invincible: "#060a14",
+    };
+
+    const syncThemeLabel = () => {
+      themeBtns.forEach((btn) => {
+        const active = btn.dataset.theme === currentTheme;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[currentTheme] || "#050911");
     };
 
     const applyLanguage = (next) => {
@@ -2233,10 +2919,12 @@
       quoteSrc.textContent = q.src;
 
       syncStatusUI();
+      syncPresenceUI();
       syncServerUI();
       syncTrackSub();
-      syncRetroLabel();
+      syncThemeLabel();
       syncDateLine();
+      ownerTimeLabel.textContent = t("myTime");
       updateClock();
     };
 
@@ -2246,13 +2934,76 @@
     let clockTimer = null;
     const pad = (n) => String(n).padStart(2, "0");
 
+    const getTimezoneOffsetMinutes = (date, timeZone) => {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).formatToParts(date);
+        const map = {};
+        for (const p of parts) map[p.type] = p.value;
+        const h = map.hour === "24" ? "00" : map.hour;
+        const asUTC = Date.UTC(+map.year, +map.month - 1, +map.day, +h, +map.minute, +map.second);
+        return Math.round((asUTC - date.getTime()) / 60000);
+      } catch {
+        return null;
+      }
+    };
+
+    const formatOffsetDiff = (diffMins) => {
+      const abs = Math.abs(diffMins);
+      const hrs = Math.floor(abs / 60);
+      const mins = abs % 60;
+      if (lang === "ar") {
+        if (hrs && mins) return `${hrs} س ${mins} د`;
+        if (hrs) return `${hrs} س`;
+        return `${mins} د`;
+      }
+      if (hrs && mins) return `${hrs}h ${mins}m`;
+      if (hrs) return `${hrs}h`;
+      return `${mins}m`;
+    };
+
+    let ownerClockFormatter = null;
+    try {
+      ownerClockFormatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: CONFIG.ownerTimezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    } catch {}
+
     const updateClock = () => {
       const now = new Date();
       const year = now.getFullYear();
-      clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const clockStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      clockEl.textContent = clockStr;
+      if (zenClockEl) zenClockEl.textContent = clockStr;
       if (shownDay !== now.getDate()) {
         shownDay = now.getDate();
         syncDateLine(now);
+      }
+      // Owner time vs visitor local time
+      if (ownerClockFormatter) {
+        ownerClockEl.textContent = ownerClockFormatter.format(now);
+        const ownerOffset = getTimezoneOffsetMinutes(now, CONFIG.ownerTimezone);
+        const visitorOffset = -now.getTimezoneOffset();
+        if (ownerOffset !== null) {
+          const diff = ownerOffset - visitorOffset;
+          if (Math.abs(diff) < 1) {
+            timeDiffLine.textContent = t("sameTime");
+          } else {
+            const labelDiff = formatOffsetDiff(diff);
+            timeDiffLine.textContent = diff > 0 ? t("timeAhead", labelDiff) : t("timeBehind", labelDiff);
+          }
+        }
       }
       let label = t("timelineLocal");
       if (now.getMonth() === 11 && now.getDate() === 31) {
@@ -2287,9 +3038,11 @@
       const r = emblem.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
-      const colors = document.documentElement.classList.contains("is-retro")
+      const colors = currentTheme === "retro"
         ? ["#ffe09e", "#ffc46b", "#ff9a3c", "#ffd166"]
-        : ["#8ec5ff", "#ff9c82", "#f5c97a", "#98e6c6"];
+        : currentTheme === "invincible"
+          ? ["#38a3ff", "#ffd52e", "#ffe05c", "#0f52ba"]
+          : ["#8ec5ff", "#ff9c82", "#f5c97a", "#98e6c6"];
       const count = 34;
       for (let i = 0; i < count; i++) {
         const dot = document.createElement("span");
@@ -2459,9 +3212,11 @@
       player.classList.toggle("is-playing", playing);
       cardWrap.classList.toggle("is-playing", playing);
       playBtn.setAttribute("aria-label", playing ? "Pause soundtrack" : "Play soundtrack");
-      playIcon.innerHTML = playing
+      const iconMarkup = playing
         ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
         : '<path d="M8 5v14l11-7z"/>';
+      playIcon.innerHTML = iconMarkup;
+      if (zenPlayIcon) zenPlayIcon.innerHTML = iconMarkup;
       syncTrackSub();
       if (playing) startProgressLoop();
       else stopProgressLoop();
@@ -2678,6 +3433,10 @@
         toggleMute();
       } else if (e.key === "l" || e.key === "L") {
         loopBtn.click();
+      } else if (e.key === "z" || e.key === "Z") {
+        toggleZen();
+      } else if (e.key === "Escape" && document.documentElement.classList.contains("is-zen")) {
+        setZen(false);
       } else if (e.key === "ArrowRight" && Number.isFinite(audio.duration) && audio.duration > 0) {
         audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
         syncProgress();
@@ -2938,16 +3697,24 @@
       setTimeout(killIntro, 2150);
     }
 
-    // Retro amber theme toggle
-    const setRetro = (on) => {
-      document.documentElement.classList.toggle("is-retro", on);
-      syncRetroLabel();
+    // 3-Theme cycle: Default -> TVA Retro -> Invincible
+    const setTheme = (name, announce = false) => {
+      currentTheme = THEMES.includes(name) ? name : "normal";
+      const root = document.documentElement;
+      root.classList.toggle("is-retro", currentTheme === "retro");
+      root.classList.toggle("is-invincible", currentTheme === "invincible");
+      syncThemeLabel();
+      if (announce) showToast(t("themeSwitched", t(currentTheme)));
     };
-    setRetro(prefs.get("skeptiq.retro") === "1");
-    retroBtn.addEventListener("click", () => {
-      const on = !document.documentElement.classList.contains("is-retro");
-      setRetro(on);
-      prefs.set("skeptiq.retro", on ? "1" : "0");
+    const savedTheme = prefs.get("skeptiq.theme") || (prefs.get("skeptiq.retro") === "1" ? "retro" : "normal");
+    setTheme(savedTheme, false);
+    themeSwitcher.addEventListener("click", (e) => {
+      const btn = e.target.closest(".theme-pill");
+      if (!btn) return;
+      const next = btn.dataset.theme;
+      if (!THEMES.includes(next) || next === currentTheme) return;
+      setTheme(next, true);
+      prefs.set("skeptiq.theme", next);
     });
 
     // Language toggle
@@ -2984,13 +3751,111 @@
       img.src = url;
     };
 
+    const resolveActivityImage = (act, spotify) => {
+      if (act?.type === 2 && spotify?.album_art_url) return spotify.album_art_url;
+      const img = act?.assets?.large_image;
+      if (!img) return "";
+      if (img.startsWith("mp:external/")) {
+        const idx = img.indexOf("/https/");
+        if (idx !== -1) return "https://" + img.slice(idx + 7);
+        const idxHttp = img.indexOf("/http/");
+        if (idxHttp !== -1) return "http://" + img.slice(idxHttp + 6);
+        return "";
+      }
+      if (img.startsWith("spotify:")) {
+        return `https://i.scdn.co/image/${img.slice(8)}`;
+      }
+      if (act.application_id) {
+        return `https://cdn.discordapp.com/app-assets/${act.application_id}/${img}.png`;
+      }
+      return "";
+    };
+
+    const getActivityKicker = (type) => {
+      if (type === 1) return t("actStreaming");
+      if (type === 2) return t("actListening");
+      if (type === 3) return t("actWatching");
+      if (type === 5) return t("actCompeting");
+      return t("actPlaying");
+    };
+
+    const syncPresenceUI = () => {
+      const data = currentPresenceData;
+      const activities = Array.isArray(data?.activities) ? data.activities : [];
+      const custom = activities.find((a) => a.type === 4 && (a.state || a.emoji));
+      const active = activities.find((a) => a.type !== 4);
+
+      if (custom) {
+        presenceCustom.replaceChildren();
+        if (custom.emoji?.id) {
+          const eImg = document.createElement("img");
+          eImg.className = "presence-emoji-img";
+          eImg.alt = "";
+          const ext = custom.emoji.animated && !prefersReduced ? "gif" : "png";
+          eImg.src = `https://cdn.discordapp.com/emojis/${custom.emoji.id}.${ext}?size=32`;
+          presenceCustom.appendChild(eImg);
+        } else if (custom.emoji?.name) {
+          const eSpan = document.createElement("span");
+          eSpan.className = "presence-emoji";
+          eSpan.textContent = custom.emoji.name;
+          presenceCustom.appendChild(eSpan);
+        }
+        if (custom.state) {
+          const txt = document.createElement("span");
+          txt.textContent = custom.state;
+          presenceCustom.appendChild(txt);
+        }
+        presenceCustom.hidden = false;
+      } else {
+        presenceCustom.hidden = true;
+      }
+
+      if (active) {
+        const isSpotify = active.type === 2 && data?.listening_to_spotify && data?.spotify;
+        presenceKicker.textContent = getActivityKicker(active.type);
+        presenceName.textContent = isSpotify ? data.spotify.song : (active.name || "");
+        const detailText = isSpotify
+          ? data.spotify.artist
+          : (active.details || active.state || "");
+        if (detailText) {
+          presenceDetail.textContent = detailText;
+          presenceDetail.hidden = false;
+        } else {
+          presenceDetail.hidden = true;
+        }
+        const artUrl = resolveActivityImage(active, data?.spotify);
+        if (artUrl) {
+          if (presenceArt.dataset.src !== artUrl) {
+            presenceArt.dataset.src = artUrl;
+            presenceArt.onerror = () => { presenceArt.hidden = true; };
+            presenceArt.onload = () => { presenceArt.hidden = false; };
+            presenceArt.src = artUrl;
+          } else {
+            presenceArt.hidden = false;
+          }
+        } else {
+          presenceArt.hidden = true;
+          presenceArt.removeAttribute("data-src");
+        }
+        presenceActivity.hidden = false;
+      } else {
+        presenceActivity.hidden = true;
+      }
+
+      presenceBox.hidden = presenceCustom.hidden && presenceActivity.hidden;
+    };
+
     const updateStatus = async () => {
       const json = await getJSON("https://api.lanyard.rest/v1/users/1464991389455487087");
-      updateAvatar(json?.data?.discord_user);
-      const state = json?.data?.discord_status;
-      if (state && ["online", "idle", "dnd", "offline"].includes(state)) {
-        currentStatus = state;
-        syncStatusUI();
+      if (json?.data) {
+        currentPresenceData = json.data;
+        updateAvatar(json.data.discord_user);
+        const state = json.data.discord_status;
+        if (state && ["online", "idle", "dnd", "offline"].includes(state)) {
+          currentStatus = state;
+          syncStatusUI();
+        }
+        syncPresenceUI();
       }
     };
 
@@ -3002,6 +3867,97 @@
         syncServerUI();
       }
     };
+
+
+    // ==================== Zen / Ambient Wallpaper Mode ====================
+    const setZen = (on) => {
+      document.documentElement.classList.toggle("is-zen", on);
+      zenOverlay.setAttribute("aria-hidden", String(!on));
+      showToast(t(on ? "zenOn" : "zenOff"));
+    };
+    const toggleZen = () => setZen(!document.documentElement.classList.contains("is-zen"));
+    zenBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleZen();
+    });
+    zenExitBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setZen(false);
+    });
+    zenPlayerBtn.addEventListener("click", onPlayClick);
+
+    // ==================== TVA Visits Counter & Private Session Telemetry ====================
+    const formatVisits = (n) => String(Math.max(1, Number(n) || 1)).padStart(4, "0");
+
+    const loadVisitsCount = async () => {
+      const gcCode = (CONFIG.goatCounterCode || "").trim();
+      const countUrl = CONFIG.visitsCountUrl || (gcCode ? `https://${encodeURIComponent(gcCode)}.goatcounter.com/counter/TOTAL.json` : "");
+      if (countUrl) {
+        const data = await getJSON(countUrl);
+        const raw = data?.count ?? data?.value ?? data?.visits;
+        if (raw !== undefined && raw !== null) {
+          const parsed = Number(String(raw).replace(/\D/g, ""));
+          if (Number.isFinite(parsed) && parsed >= 0) {
+            visitsCountEl.textContent = formatVisits(parsed);
+            return;
+          }
+        }
+      }
+      // Graceful local fallback until a backend endpoint is connected
+      const localCount = (parseInt(prefs.get("skeptiq.localVisits") || "0", 10) || 0) + 1;
+      prefs.set("skeptiq.localVisits", String(localCount));
+      visitsCountEl.textContent = formatVisits(localCount);
+    };
+    loadVisitsCount();
+
+    // Optional private session analytics beacon (tracks enter, duration, lang, theme, device)
+    const sessionStartMs = Date.now();
+    let leaveSent = false;
+    const sendAnalytics = (eventType) => {
+      if (!CONFIG.analyticsEndpoint) return;
+      const payload = JSON.stringify({
+        event: eventType,
+        path: window.location.pathname,
+        referrer: document.referrer || "",
+        lang,
+        theme: currentTheme,
+        durationSec: Math.round((Date.now() - sessionStartMs) / 1000),
+        isMobile: window.innerWidth < 720,
+        ts: new Date().toISOString(),
+      });
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([payload], { type: "application/json" });
+          navigator.sendBeacon(CONFIG.analyticsEndpoint, blob);
+        } else {
+          fetch(CONFIG.analyticsEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch {}
+    };
+
+    if (CONFIG.analyticsEndpoint) {
+      sendAnalytics("enter");
+      window.addEventListener("pagehide", () => {
+        if (!leaveSent) {
+          leaveSent = true;
+          sendAnalytics("leave");
+        }
+      });
+    }
+
+    // Optional GoatCounter loader (free private analytics dashboard for GitHub Pages)
+    if (CONFIG.goatCounterCode && CONFIG.goatCounterCode.trim()) {
+      const gc = document.createElement("script");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      gc.dataset.goatcounter = `https://${encodeURIComponent(CONFIG.goatCounterCode.trim())}.goatcounter.com/count`;
+      document.head.appendChild(gc);
+    }
 
     applyLanguage(lang);
     if (new Date().getMonth() === 0 && new Date().getDate() === 1) setTimeout(burst, 2250);
